@@ -26,8 +26,8 @@ const bgClass: Record<SectionBg, string> = {
 };
 
 const sizeClass: Record<SectionSize, string> = {
-  default: "py-16 md:py-24 lg:py-32",
-  hero: "py-24 md:py-40 lg:py-40",
+  default: "py-20 md:py-24 lg:py-32",
+  hero: "py-32 md:py-40 lg:py-48",
 };
 
 export function Section({
