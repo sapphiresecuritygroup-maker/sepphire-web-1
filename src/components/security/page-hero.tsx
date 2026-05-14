@@ -15,7 +15,8 @@ interface PageHeroProps {
   title: ReactNode;
   tagline?: string;
   lead?: ReactNode;
-  ctaLabel: string;
+  /** Optional. When absent, the CTA row is omitted entirely (used by /about). */
+  ctaLabel?: string;
   /** Background layer. Defaults to solid Ink. */
   background?: ReactNode;
 }
@@ -61,19 +62,21 @@ export function PageHero({
             </Reveal>
           ) : null}
 
-          <Reveal delay={0.15}>
-            <div className="mt-12">
-              <ButtonLink
-                href={telHref}
-                surface="dark"
-                size="lg"
-                className="tabular-nums"
-              >
-                <Phone className="h-4 w-4" strokeWidth={2} />
-                {ctaLabel}
-              </ButtonLink>
-            </div>
-          </Reveal>
+          {ctaLabel ? (
+            <Reveal delay={0.15}>
+              <div className="mt-12">
+                <ButtonLink
+                  href={telHref}
+                  surface="dark"
+                  size="lg"
+                  className="tabular-nums"
+                >
+                  <Phone className="h-4 w-4" strokeWidth={2} />
+                  {ctaLabel}
+                </ButtonLink>
+              </div>
+            </Reveal>
+          ) : null}
         </div>
       </Container>
     </section>

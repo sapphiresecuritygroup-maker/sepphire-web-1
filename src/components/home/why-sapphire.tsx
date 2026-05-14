@@ -5,6 +5,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/primitives";
+import { PullQuoteFull } from "@/components/shared/pull-quote-full";
 import { commitments, pullQuote } from "@/lib/home-content";
 
 /**
@@ -48,15 +49,7 @@ export function WhySapphire() {
               ) : null}
 
               {/* Pull-quote between commitments 2 and 3 (after index 1). */}
-              {i === 1 ? (
-                <Reveal>
-                  <blockquote className="my-12 border-t border-b border-fog py-12 md:my-16 md:py-16">
-                    <p className="text-[28px] md:text-[36px] leading-tight font-serif italic text-ink text-balance">
-                      &ldquo;{pullQuote}&rdquo;
-                    </p>
-                  </blockquote>
-                </Reveal>
-              ) : null}
+              {i === 1 ? <PullQuoteFull quote={pullQuote} inline /> : null}
             </div>
           ))}
         </div>
