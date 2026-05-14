@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Sapphire Security — editorial base styles.
+ * Constraints from DESIGN.md:
+ *   body 17px / 1.65 line-height, Ink color on White/Paper canvas
+ *   no dark-mode auto-switch
+ *   tabular-nums on numeric runs
+ *   selection in ink/paper, not blue
+ */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "cv11", "ss01", "ss03";
+}
+
+body {
+  color: #0a0e1a;
+  background: #ffffff;
+  font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: #0a0e1a;
+  color: #ffffff;
+}
+
+/* Tabular figures on dates and stats. */
+.tabular,
+time,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  /* Hide arrows on number inputs (we may not use them, but if we do, no UA chrome). */
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
