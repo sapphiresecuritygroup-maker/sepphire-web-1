@@ -35,9 +35,11 @@ const config: Config = {
       8: "32px",
       12: "48px",
       16: "64px",
+      20: "80px",
       24: "96px",
       32: "128px",
       40: "160px",
+      48: "192px",
     },
     fontFamily: {
       sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
