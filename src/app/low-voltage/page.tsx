@@ -1,19 +1,61 @@
 import type { Metadata } from "next";
-import { PageStub } from "@/components/primitives/page-stub";
+import { WorkflowBlocks } from "@/components/low-voltage/workflow-blocks";
+import { AnchorNav } from "@/components/security/anchor-nav";
+import { PageHero } from "@/components/security/page-hero";
+import { ServiceSection } from "@/components/security/service-section";
+import { FeatureGrid } from "@/components/shared/feature-grid";
+import { FinalCta } from "@/components/shared/final-cta";
+import {
+  anchorNav,
+  finalCta,
+  hero,
+  services,
+  standards,
+} from "@/lib/low-voltage-content";
 
 export const metadata: Metadata = {
-  title: "Low Voltage & Cabling — Cat6, Fiber, Network Infrastructure",
+  title: "Low Voltage & Cabling — Cat6, Fiber, Network Infrastructure for CT Contractors",
   description:
-    "Structured cabling, network racks, fiber, and audio/video integration for builders and businesses across Connecticut.",
+    "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
 };
 
 export default function LowVoltagePage() {
   return (
-    <PageStub
-      eyebrow="Service 02 — Low Voltage & Cabling"
-      title="Precision wiring for Connecticut builds."
-      intro="Cat6, Cat6a, fiber, network racks, and clean AV runs. Pre-wire that GCs trust to land on spec and on time."
-      note="Phase 2 placeholder — full page content arrives in Phase 3."
-    />
+    <>
+      <PageHero
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        tagline={hero.tagline}
+        lead={hero.lead}
+        ctaLabel={hero.ctaLabel}
+      />
+      <AnchorNav items={[...anchorNav]} />
+      {services.map((s, i) => (
+        <ServiceSection
+          key={s.id}
+          data={s}
+          reverse={i % 2 === 1}
+          bg={i % 2 === 0 ? "white" : "paper"}
+        />
+      ))}
+      <FeatureGrid
+        eyebrow="05 — Standards"
+        title="Standards we install to."
+        intro="The cable plant we hand off to your trim crew is built to commercial spec. Every install. No exceptions."
+        items={standards.map((s) => ({
+          number: s.number,
+          title: s.title,
+          body: s.body,
+        }))}
+        bg="paper"
+      />
+      <WorkflowBlocks />
+      <FinalCta
+        eyebrow={finalCta.eyebrow}
+        title={finalCta.title}
+        body={finalCta.body}
+        phoneCaption="Connecticut wide · Trades schedule respected"
+      />
+    </>
   );
 }
