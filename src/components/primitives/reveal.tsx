@@ -8,11 +8,12 @@ import { ReactNode } from "react";
  *   Allowed:   Fade-in on scroll (0.6s duration, ease-out), subtle Y translate 8-16px
  *   Forbidden: Parallax, bouncing, spring overshoot, marquees, big entrance animations
  *
- * This component is the ONLY motion primitive on the site. If you want
- * something to animate in, wrap it in Reveal. Anything else is decoration
- * we don't ship.
- *
- * Renders visible by default for SSR / reduced-motion / headless screenshots.
+ * Implementation note: opacity is held at 1 throughout. Only Y translates on
+ * scroll-in. An `initial: { opacity: 0 }` produces blank sections in headless
+ * screenshots, SSR snapshots, and crawler captures because IntersectionObserver
+ * fires too slowly relative to scroll. The Y translate alone is enough motion
+ * per the DESIGN.md spec, and the result is visible to crawlers + screenshot
+ * tools regardless of JS state.
  */
 interface RevealProps {
   children: ReactNode;
@@ -22,14 +23,14 @@ interface RevealProps {
   y?: number;
 }
 
-export function Reveal({ children, delay = 0, className, y = 12 }: RevealProps) {
+export function Reveal({ children, delay = 0, className, y = 14 }: RevealProps) {
   const reduced = useReducedMotion();
   if (reduced) return <div className={className}>{children}</div>;
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={{ y }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay }}
       className={className}
     >
