@@ -6,3 +6,5 @@ export { Button, ButtonLink } from "./button";
 export type { ButtonProps, ButtonLinkProps } from "./button";
 export { Reveal } from "./reveal";
 export { SectionHeading } from "./section-heading";
+export { ScopeCallout } from "./scope-callout";
+export type { ScopeCalloutData } from "./scope-callout";

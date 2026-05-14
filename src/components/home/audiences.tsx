@@ -5,6 +5,7 @@ import {
   Eyebrow,
   Hairline,
   Reveal,
+  ScopeCallout,
   Section,
   SectionHeading,
 } from "@/components/primitives";
@@ -87,43 +88,5 @@ function AudienceRow({ item, reverse }: AudienceRowProps) {
         </div>
       </article>
     </Reveal>
-  );
-}
-
-/**
- * Editorial spec callout. Replaces the photo placeholder with a typographic
- * treatment: oversized Fog ordinal, label, hairline, bulleted scope list.
- *
- * Future: when Sol supplies real install photography, swap this out for a
- * <next/image> in the same column slot without changing the row layout.
- */
-function ScopeCallout({ scope }: { scope: (typeof audiences)[number]["scope"] }) {
-  return (
-    <div className="border-t border-fog pt-12 md:pt-16">
-      <p
-        aria-hidden
-        className="text-[96px] md:text-[128px] font-semibold leading-none text-fog tabular-nums tracking-tight"
-      >
-        {scope.number}
-      </p>
-      <p className="mt-8 text-micro uppercase tracking-eyebrow text-mist">
-        {scope.label}
-      </p>
-      <Hairline tone="gold" className="mt-4" />
-      <ul className="mt-8 space-y-4">
-        {scope.items.map((line) => (
-          <li
-            key={line}
-            className="flex gap-4 text-body text-ink"
-          >
-            <span
-              aria-hidden
-              className="mt-3 inline-block h-px w-4 shrink-0 bg-mist"
-            />
-            <span>{line}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

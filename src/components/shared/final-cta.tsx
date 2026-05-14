@@ -6,29 +6,41 @@ import {
   Hairline,
   Reveal,
 } from "@/components/primitives";
-import { finalCta } from "@/lib/home-content";
 import { mailHref, site, smsHref, telHref } from "@/lib/site";
 
 /**
- * Closing emphasis. Dark Ink surface (one of the two allowed dark
- * sections per DESIGN.md). Large editorial headline. Primary white CTA.
- * The full phone number is displayed below at display weight as the
- * "fallback contact" — even if you scroll past every button, the number
- * is unmissable.
+ * Closing emphasis section, shared across pages. Dark Ink surface (one of the
+ * two allowed dark sections per DESIGN.md — the other is the Home hero).
+ *
+ * Always renders the full phone number at display weight as the unmissable
+ * fallback contact. Eyebrow / title / body are page-specific and passed in.
  */
-export function FinalCta() {
+interface FinalCtaProps {
+  eyebrow: string;
+  title: string;
+  body: string;
+  /** Optional override for the "phone tagline" caption under the big number. */
+  phoneCaption?: string;
+}
+
+export function FinalCta({
+  eyebrow,
+  title,
+  body,
+  phoneCaption = "24/7 emergency response · All of Connecticut",
+}: FinalCtaProps) {
   return (
     <section className="bg-ink text-white">
       <Container>
         <div className="py-32 md:py-48">
           <Reveal>
             <div className="max-w-prose">
-              <Eyebrow tone="gold">{finalCta.eyebrow}</Eyebrow>
+              <Eyebrow tone="gold">{eyebrow}</Eyebrow>
               <h2 className="mt-6 text-h2-m md:text-h2 text-white text-balance">
-                {finalCta.title}
+                {title}
               </h2>
               <Hairline tone="gold" className="mt-8" />
-              <p className="mt-8 text-body-lg text-white/75">{finalCta.body}</p>
+              <p className="mt-8 text-body-lg text-white/75">{body}</p>
             </div>
           </Reveal>
 
@@ -65,7 +77,6 @@ export function FinalCta() {
             </div>
           </Reveal>
 
-          {/* Phone number rendered large as the unmissable fallback contact. */}
           <Reveal delay={0.15}>
             <div className="mt-24 md:mt-32 border-t border-white/10 pt-12">
               <p className="text-micro uppercase tracking-eyebrow text-mist">
@@ -77,9 +88,7 @@ export function FinalCta() {
               >
                 {site.phone.display}
               </a>
-              <p className="mt-6 text-body-sm text-mist">
-                24/7 emergency response · All of Connecticut
-              </p>
+              <p className="mt-6 text-body-sm text-mist">{phoneCaption}</p>
             </div>
           </Reveal>
         </div>
