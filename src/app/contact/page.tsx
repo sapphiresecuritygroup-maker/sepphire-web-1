@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { ContactHero } from "@/components/contact/page-hero";
 import { ContactMethods } from "@/components/contact/contact-methods";
+import { ContactTransitionBand } from "@/components/contact/transition-band";
+import { ServiceArea } from "@/components/contact/service-area";
 import { WhatToExpect } from "@/components/contact/what-to-expect";
-import { PageHero } from "@/components/security/page-hero";
-import { CoverageBlock } from "@/components/shared/coverage-block";
 import { FinalCta } from "@/components/shared/final-cta";
-import { coverage, finalCta, hero } from "@/lib/contact-content";
+import { finalCta, hero } from "@/lib/contact-content";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Sapphire Security — Connecticut Security & Low Voltage",
@@ -12,29 +14,38 @@ export const metadata: Metadata = {
     "Free site assessment. Honest quote. A real person on the phone. Call (203) 667-1564, text the same number, or email sapphiresecuritygroup@gmail.com. 24/7 emergency response statewide.",
 };
 
+/**
+ * /contact — E3 "Cinematic Engineering". The conversion page.
+ *
+ * Two-chapter rhythm. Dark engineering chapter: the CT signal-field hero and
+ * "01 How to reach us" (the three direct channels + the availability
+ * cluster). The transition band joins to the light field chapter: the
+ * Service Area map and "What to Expect". The page bookends on the dark
+ * final CTA.
+ *
+ * Accent discipline: /contact introduces NO new color identity. The page
+ * backbone is neutral Ink/Paper; gold is used only as deliberate accents
+ * (hero "solid." span, the 24/7 hours headline, channel hover, the map hub
+ * pulse, the Call buttons, the final-CTA phone number).
+ */
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        eyebrow={hero.eyebrow}
-        title={hero.title}
-        lead={hero.lead}
-        // No ctaLabel: the methods section below IS the CTA.
-      />
+      <ContactHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
+
       <ContactMethods />
-      <CoverageBlock
-        eyebrow={coverage.eyebrow}
-        title={coverage.title}
-        subtext={coverage.subtext}
-        ctaLabel={coverage.ctaLabel}
-        counties={coverage.counties}
-        bg="white"
-      />
+
+      <ContactTransitionBand />
+
+      <ServiceArea />
       <WhatToExpect />
+
       <FinalCta
         eyebrow={finalCta.eyebrow}
-        title={finalCta.title}
+        titleLead={finalCta.titleLead}
+        titleGold={finalCta.titleGold}
         body={finalCta.body}
+        phoneLine={`Connecticut wide · ${site.phone.display} · 24/7 response`}
       />
     </>
   );

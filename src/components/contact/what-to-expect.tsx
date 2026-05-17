@@ -19,11 +19,14 @@ export function WhatToExpect() {
   const { eyebrow, title, intro, steps } = whatToExpect;
 
   return (
-    <Section bg="white">
+    <Section bg="paper">
       <Container>
-        <Reveal>
-          <SectionHeading eyebrow={eyebrow} title={title} intro={intro} />
-        </Reveal>
+        <SectionHeading
+          eyebrow={eyebrow}
+          title={title}
+          deck={intro}
+          tone="light"
+        />
 
         <div className="mt-16 max-w-prose md:mt-24">
           {steps.map((s, i) => (

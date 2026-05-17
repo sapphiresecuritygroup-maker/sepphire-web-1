@@ -72,7 +72,7 @@ export const officeHours = {
 // 3. COVERAGE — same data as home, different framing for /contact.
 //    Reuses the shared CoverageBlock primitive with /contact-specific eyebrow.
 export const coverage = {
-  eyebrow: "03 — Coverage",
+  eyebrow: "02 — Service area",
   title: "Proudly serving all of Connecticut.",
   subtext:
     "From Fairfield County to the Quiet Corner. If you do not see your town, call us. We probably cover it.",
@@ -91,7 +91,7 @@ export const coverage = {
 
 // 4. WHAT TO EXPECT — 3-step editorial block, same pattern as WhySapphire.
 export const whatToExpect = {
-  eyebrow: "04 — What to expect",
+  eyebrow: "03 — What to expect",
   title: "Here is what happens when you reach out.",
   intro:
     "No mystery process, no sales funnel, no automated reply that says we will get back to you in two business days.",
@@ -117,10 +117,11 @@ export const whatToExpect = {
   ],
 } as const;
 
-// 5. FINAL CTA
+// 5. FINAL CTA — shared FinalCta primitive: titleLead + gold payoff span.
 export const finalCta = {
   eyebrow: "Solid as Sapphire. Secure as Stone.",
-  title: "Ready when you are.",
+  titleLead: "Ready",
+  titleGold: "when you are.",
   body:
     "Free site assessment. Honest quote. A real person on the phone. That is the whole pitch.",
 } as const;
