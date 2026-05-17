@@ -22,7 +22,7 @@
 
 // 1. PAGE HERO
 export const hero = {
-  eyebrow: "About — Sapphire Security",
+  eyebrow: "About · Sapphire Security",
   // Chosen variation B from build-time hero deliberation.
   title: "The work behind the badge.",
   lead:
@@ -33,7 +33,7 @@ export const hero = {
 // 2. STORY SPREAD — the credential block (left) + 3 paragraphs (right).
 // `portrait` is an undefined slot. When Sol delivers a photo, set it here.
 export const story = {
-  eyebrow: "01 — The story",
+  eyebrow: "01 · The story",
   // Credential block (LEFT column when no portrait, or beneath portrait caption when present).
   credential: {
     name: "Sol Cohen",
@@ -61,7 +61,7 @@ export const pullQuote = {
 
 // 4. CERTIFICATIONS — three hairline-separated editorial blocks.
 export const certifications = {
-  eyebrow: "04 — Certifications & partnerships",
+  eyebrow: "04 · Certifications & partnerships",
   title: "The credentials we install under.",
   intro:
     "Certification is not a logo on the truck. It is the difference between an installer who knows one intercom system and one who can pick the right one for the building.",
@@ -88,7 +88,7 @@ export const certifications = {
   // Block 2 — Authorized partners. Reuses BrandWordmark inline style (E1).
   brands: {
     label: "Authorized partner",
-    title: "Industry-leading brands, expertly installed.",
+    title: "Authorized for the brands that matter.",
     body:
       "Authorized installer for the brands GCs, property managers, and homeowners ask for by name. We pick the right system for the building, not the only one we happen to stock.",
     cameraBrands: [
@@ -119,7 +119,7 @@ export const certifications = {
 // 5. COMMITMENTS — three editorial paragraphs separated by Fog hairlines.
 //    Reuses the WhySapphire pattern from the home page.
 export const commitments = {
-  eyebrow: "05 — Our commitment",
+  eyebrow: "05 · Our commitment",
   title: "Three things we promise, and one thing we won't do.",
   intro:
     "Anyone can quote a job. The promises below are how we run every install, every service call, every quote we send.",
@@ -147,14 +147,15 @@ export const commitments = {
 
 // 6. ESTABLISHED — paired credential block (replaces sparse timeline per D4 + refinement b).
 export const established = {
-  eyebrow: "06 — Established",
+  eyebrow: "06 · Established",
   title: "Two facts. Both verifiable.",
   intro:
     "Most companies pad an About page with a fake timeline. We do not. Two milestones define the work, both on record.",
   // Annotation centered on the record rail between the two fact nodes.
-  // 2016 to Oct 2024 is eight years; "of work" reframes the span as labor
-  // (the proof), not just elapsed time. Reads earned, not boastful.
-  spanLabel: "Eight years of work",
+  // The rail runs from founding (2016) to certification (Oct 2024): an
+  // eight-year span. "to certified" names what the span measures, so it never
+  // reads as a contradiction of the "10 years in service" figure elsewhere.
+  spanLabel: "Eight years to certified",
   facts: [
     {
       year: "2016",

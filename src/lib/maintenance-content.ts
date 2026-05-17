@@ -1,5 +1,5 @@
 /**
- * /maintenance page content. "Service 03 — Maintenance & Support."
+ * /maintenance page content. "Service 03 · Maintenance & Support."
  * Audience: mixed homeowners + businesses with EXISTING systems that need
  * repair, modernization, or ongoing care.
  *
@@ -13,7 +13,7 @@ import type { ServiceSectionData } from "./security-content";
 
 // 1. PAGE HERO
 export const hero = {
-  eyebrow: "Service 03 — Maintenance & Support",
+  eyebrow: "Service 03 · Maintenance & Support",
   // titleGold span renders gold: "keep it running."
   title: "Repair, retrofit, keep it running.",
   tagline: "We Don't Walk Away.",
@@ -36,7 +36,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "repair",
     anchorLabel: "Repair",
-    eyebrow: "01 — Repair & Troubleshooting",
+    eyebrow: "01 · Repair & Troubleshooting",
     title: "When the system stops, we trace it.",
     paragraphs: [
       "A camera goes dark, the intercom stops buzzing in, the app will not connect. Most of the time the fault is one bad cable, one failed port, or one setting, not the whole system.",
@@ -65,7 +65,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "retrofit",
     anchorLabel: "Retrofit",
-    eyebrow: "02 — Retrofit & Modernization",
+    eyebrow: "02 · Retrofit & Modernization",
     title: "Keep the wiring. Lose the blind spots.",
     paragraphs: [
       "Older analog systems still pull a picture, just not one that identifies anyone. The good news: the cable in your walls is often fine. The camera on the end of it is what aged out.",
@@ -94,7 +94,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "plans",
     anchorLabel: "Maintenance Plans",
-    eyebrow: "03 — Maintenance Plans",
+    eyebrow: "03 · Maintenance Plans",
     title: "Caught before it fails.",
     paragraphs: [
       "Cameras drift out of focus, drives fill up, firmware falls behind. None of it announces itself. The system just quietly stops protecting you, until the day you need footage and there is none.",

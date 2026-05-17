@@ -16,7 +16,7 @@ export const hero = {
   titleLead: "Solid as Sapphire.",
   titleGold: "Secure as Stone.",
   lead:
-    "Connecticut's Akuvox certified installer of security, intercoms, and structured cabling. Owner led since 2016. You call, we pick up.",
+    "Connecticut's Akuvox certified installer of security, intercoms, and structured cabling. Owner-led since 2016. You call, we pick up.",
   badges: [
     "Akuvox Certified",
     "24/7 Service",

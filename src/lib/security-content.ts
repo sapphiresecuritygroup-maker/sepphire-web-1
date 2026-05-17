@@ -24,7 +24,7 @@ export interface ServiceSectionData {
 
 // 1. PAGE HERO
 export const hero = {
-  eyebrow: "Services — Security & Surveillance",
+  eyebrow: "Services · Security & Surveillance",
   // Recommended option. Alternates kept in the page-build report so we can swap
   // with a one-line edit before commit.
   title: "Security that works at 2 a.m.",
@@ -47,7 +47,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "surveillance",
     anchorLabel: "Surveillance",
-    eyebrow: "01 — Surveillance",
+    eyebrow: "01 · Surveillance",
     title: "Cameras that see what others miss.",
     paragraphs: [
       "Modern IP cameras capture detail analog systems missed for decades. The right install puts identification at the entry, deterrence at the property line, and clean coverage in between.",
@@ -76,7 +76,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "intercoms",
     anchorLabel: "Intercoms",
-    eyebrow: "02 — Intercoms",
+    eyebrow: "02 · Intercoms",
     title: "Akuvox certified. Authorized for the rest.",
     paragraphs: [
       "Most installers know one or two intercom systems and sell whatever fits. We are Akuvox certified, with cert #AKV-SC-98765 issued October 2024, and authorized for Aiphone, ButterflyMX, Comelit, and Mircom.",
@@ -88,7 +88,7 @@ export const services: ServiceSectionData[] = [
       "Video doorbells with smartphone notifications",
       "Multi-tenant cloud platforms (Akuvox, ButterflyMX)",
       "Smart lock and access control integration",
-      "High-definition video with crystal-clear audio",
+      "High-definition video with clear two-way audio",
     ],
     scope: {
       number: "02",
@@ -97,7 +97,7 @@ export const services: ServiceSectionData[] = [
         "Video doorbells with smartphone access",
         "Multi-tenant cloud-based systems",
         "Smart lock integration",
-        "Crystal-clear audio with HD video",
+        "Clear two-way audio with HD video",
         "Brands: Aiphone, Akuvox, ButterflyMX, Comelit, Mircom",
       ],
     },
@@ -107,7 +107,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "intrusion",
     anchorLabel: "Intrusion",
-    eyebrow: "03 — Intrusion",
+    eyebrow: "03 · Intrusion",
     title: "Sensors that know the difference.",
     paragraphs: [
       "A motion sensor that triggers on every gust of wind is not security. It is a notification firehose that gets muted within a week.",
@@ -134,7 +134,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "access",
     anchorLabel: "Access",
-    eyebrow: "04 — Access Control",
+    eyebrow: "04 · Access Control",
     title: "Doors that know who's there.",
     paragraphs: [
       "Access control is the quiet half of security. Done right, it just works. The cleaning crew gets in Tuesday morning. The delivery driver does not. The audit trail is there if you ever need it.",
@@ -172,7 +172,7 @@ export interface SecurityBrandRow {
 }
 
 export const brands = {
-  eyebrow: "Fig. 07 — Authorized Equipment",
+  eyebrow: "Fig. 07 · Authorized Equipment",
   titleLead: "The brands we install,",
   titleGold: "and the one that certifies us.",
   deck: "Authorized for the camera and intercom systems Connecticut asks for by name. Akuvox certifies, trains, and audits our work.",

@@ -17,7 +17,7 @@ import type { LucideIcon } from "lucide-react";
 
 // 1. PAGE HERO
 export const hero = {
-  eyebrow: "Contact — Sapphire Security",
+  eyebrow: "Contact · Sapphire Security",
   // Direct callback to the slogan "Solid as Sapphire. Secure as Stone."
   title: "Let's build something solid.",
   lead:
@@ -72,11 +72,11 @@ export const officeHours = {
 // 3. COVERAGE — same data as home, different framing for /contact.
 //    Reuses the shared CoverageBlock primitive with /contact-specific eyebrow.
 export const coverage = {
-  eyebrow: "02 — Service area",
+  eyebrow: "02 · Service area",
   title: "Proudly serving all of Connecticut.",
   subtext:
     "From Fairfield County to the Quiet Corner. If you do not see your town, call us. We probably cover it.",
-  ctaLabel: "Check coverage for your address",
+  ctaLabel: "Call us to confirm coverage",
   counties: [
     "Fairfield",
     "Hartford",
@@ -91,7 +91,7 @@ export const coverage = {
 
 // 4. WHAT TO EXPECT — 3-step editorial block, same pattern as WhySapphire.
 export const whatToExpect = {
-  eyebrow: "03 — What to expect",
+  eyebrow: "03 · What to expect",
   title: "Here is what happens when you reach out.",
   intro:
     "No mystery process, no sales funnel, no automated reply that says we will get back to you in two business days.",

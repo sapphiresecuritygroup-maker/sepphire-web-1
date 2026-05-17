@@ -14,7 +14,7 @@ import type { ServiceSectionData } from "./security-content";
 
 // 1. PAGE HERO
 export const hero = {
-  eyebrow: "Services — Low Voltage & Cabling",
+  eyebrow: "Services · Low Voltage & Cabling",
   title: "Pre-wire that lands inspection-ready.",
   tagline: "Precision Wiring. Proven Protection.",
   lead:
@@ -36,7 +36,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "cabling",
     anchorLabel: "Structured Cabling",
-    eyebrow: "01 — Structured Cabling",
+    eyebrow: "01 · Structured Cabling",
     title: "Cat6, Cat6a, fiber. Tested, terminated, labeled.",
     paragraphs: [
       "Voice, data, video, and control on the same cable plant. Homeruns to a properly sized MDF/IDF, terminated to spec, certified with a tester at handoff.",
@@ -65,7 +65,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "network",
     anchorLabel: "Network",
-    eyebrow: "02 — Network Infrastructure",
+    eyebrow: "02 · Network Infrastructure",
     title: "MDF to access point. Sized for real load.",
     paragraphs: [
       "Racks, switches, firewalls, and Wi-Fi APs spec'd to the building. We size the equipment to the number of users and the bandwidth profile, not to the lowest line item.",
@@ -94,7 +94,7 @@ export const services: ServiceSectionData[] = [
   {
     id: "av",
     anchorLabel: "AV Integration",
-    eyebrow: "03 — AV Integration",
+    eyebrow: "03 · AV Integration",
     title: "Audio and video, wired into the building.",
     paragraphs: [
       "In-ceiling speakers, multi-zone audio, distributed video, conference room AV. Pre-wired to a central rack so the trim work hides the equipment, not the install effort.",
