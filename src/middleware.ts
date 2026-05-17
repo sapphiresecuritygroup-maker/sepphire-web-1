@@ -35,9 +35,14 @@ export function middleware(req: NextRequest) {
 }
 
 /**
- * Gate every page request. Next internals and static assets are excluded so
- * the gate page's own CSS/JS load, and so the gate fires once per session.
+ * Gate page (HTML) requests only. Next internals AND any static file with an
+ * asset extension are excluded — otherwise the gate would intercept image
+ * files (including Vercel's image-optimizer upstream fetches, which carry no
+ * cookie) and every image on the site would break. Pages have no extension,
+ * so this matcher gates the content while leaving asset files public.
  */
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|icon.png|robots.txt|sitemap.xml).*)"],
+  matcher: [
+    "/((?!_next/static|_next/image|.*\\.(?:webp|avif|png|jpe?g|gif|svg|ico|woff2?|ttf|otf|txt|xml|json|js|css|map)).*)",
+  ],
 };

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 
 /**
  * Preview password gate page. Served by middleware.ts for any request that
@@ -48,12 +47,14 @@ export default function GatePage() {
         onSubmit={submit}
         className="relative w-full max-w-[380px] text-center"
       >
-        <Image
+        {/* Plain <img> on purpose: this page renders before auth, so it must
+            not depend on the Next image optimizer. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/sapphire-emblem.webp"
           alt="Sapphire Security"
           width={220}
           height={244}
-          priority
           className="mx-auto h-16 w-auto"
         />
         <h1 className="mt-6 text-[20px] font-semibold tracking-tight text-white">
