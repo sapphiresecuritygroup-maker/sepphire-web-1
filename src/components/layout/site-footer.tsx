@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/primitives";
 import { mailHref, site, smsHref, telHref } from "@/lib/site";
@@ -24,6 +25,13 @@ export function SiteFooter() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           {/* Brand */}
           <div>
+            <Image
+              src="/sapphire-emblem.webp"
+              alt="Sapphire Security"
+              width={220}
+              height={244}
+              className="mb-5 h-12 w-auto"
+            />
             <p className="text-[15px] font-extrabold tracking-[-0.01em] text-white">
               SAPPHIRE SECURITY GROUP
             </p>

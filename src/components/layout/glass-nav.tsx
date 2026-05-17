@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, Phone, X } from "lucide-react";
 import { site, telHref } from "@/lib/site";
@@ -20,23 +21,6 @@ const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
-
-function ShieldMark() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className="h-[22px] w-[22px]">
-      <path
-        d="M12 2 L21 7 V13 C21 18 17 21.5 12 23 C7 21.5 3 18 3 13 V7 Z"
-        stroke="#C9A961"
-        strokeWidth="1.4"
-        fill="rgba(201,169,97,0.08)"
-      />
-      <path
-        d="M12 8 L15 10 V13.5 C15 15.5 13.8 16.8 12 17.4 C10.2 16.8 9 15.5 9 13.5 V10 Z"
-        fill="#C9A961"
-      />
-    </svg>
-  );
-}
 
 export function GlassNav() {
   const [open, setOpen] = useState(false);
@@ -61,10 +45,18 @@ export function GlassNav() {
         >
           <Link
             href="/"
+            aria-label="Sapphire Security — home"
             className="flex items-center gap-2.5 pr-2 text-[15px] font-extrabold tracking-[-0.01em] text-white"
             onClick={() => setOpen(false)}
           >
-            <ShieldMark />
+            <Image
+              src="/sapphire-emblem.webp"
+              alt=""
+              width={220}
+              height={244}
+              priority
+              className="h-[26px] w-auto"
+            />
             SAPPHIRE
           </Link>
 
