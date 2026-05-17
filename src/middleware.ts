@@ -16,8 +16,7 @@ import { NextRequest, NextResponse } from "next/server";
  * environment with the PREVIEW_PASSWORD env var in Vercel.
  */
 const COOKIE = "sp_preview";
-const PREVIEW_PASSWORD =
-  process.env.PREVIEW_PASSWORD ?? "Sapphire-Preview-9fK2mQ";
+const PREVIEW_PASSWORD = process.env.PREVIEW_PASSWORD ?? "Sepphire";
 
 export function middleware(req: NextRequest) {
   const authed = req.cookies.get(COOKIE)?.value === PREVIEW_PASSWORD;
