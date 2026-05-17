@@ -160,6 +160,22 @@ time,
   }
 }
 
+/* /maintenance §6 Service Record — slow "Active" status-indicator pulse.
+   Gentle opacity breathing on the small amber dot; never below 0.35 so the
+   indicator always reads. Applied via the .status-pulse class. */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.status-pulse {
+  animation: status-pulse 2.6s cubic-bezier(0.32, 0.72, 0, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -167,5 +183,9 @@ time,
   [data-pulse] {
     animation: none !important;
     opacity: 0 !important;
+  }
+  .status-pulse {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }
