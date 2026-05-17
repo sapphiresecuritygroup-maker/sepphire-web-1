@@ -5,13 +5,16 @@ import { ContactTransitionBand } from "@/components/contact/transition-band";
 import { ServiceArea } from "@/components/contact/service-area";
 import { WhatToExpect } from "@/components/contact/what-to-expect";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { finalCta, hero } from "@/lib/contact-content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Sapphire Security — Connecticut Security & Low Voltage",
+  title: "Contact: Free Site Assessment & Honest Quote",
   description:
     "Free site assessment. Honest quote. A real person on the phone. Call (203) 667-1564, text the same number, or email sapphiresecuritygroup@gmail.com. 24/7 emergency response statewide.",
+  alternates: { canonical: "/contact" },
 };
 
 /**
@@ -31,6 +34,21 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={webPageSchema({
+          type: "ContactPage",
+          name: "Contact Sapphire Security",
+          description:
+            "Free site assessment and honest quote. Call, text, or email Sapphire Security. 24/7 emergency response across Connecticut.",
+          path: "/contact",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <ContactHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
       <ContactMethods />

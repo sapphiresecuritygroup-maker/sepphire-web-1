@@ -7,13 +7,16 @@ import { CertificationsBlock } from "@/components/about/certifications-block";
 import { EstablishedBlock } from "@/components/about/established-block";
 import { StorySpread } from "@/components/about/story-spread";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { finalCta, hero } from "@/lib/about-content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Sapphire Security — Akuvox Certified Installer in Connecticut",
+  title: "Akuvox Certified Security Installer in Connecticut",
   description:
     "Owner-led since 2016. Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Licensed, insured, Connecticut. The work behind the badge.",
+  alternates: { canonical: "/about" },
 };
 
 /**
@@ -32,6 +35,21 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={webPageSchema({
+          type: "AboutPage",
+          name: "About Sapphire Security",
+          description:
+            "Owner-led since 2016. Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Licensed, insured, Connecticut.",
+          path: "/about",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <AboutHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
 
       <StorySpread />

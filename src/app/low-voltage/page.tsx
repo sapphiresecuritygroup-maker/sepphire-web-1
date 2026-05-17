@@ -6,13 +6,15 @@ import { LowVoltageProofSection } from "@/components/low-voltage/proof-section";
 import { ServiceSection } from "@/components/low-voltage/service-section";
 import { LowVoltageTransitionBand } from "@/components/low-voltage/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { anchorNav, finalCta, hero, services } from "@/lib/low-voltage-content";
 
 export const metadata: Metadata = {
-  title:
-    "Low Voltage & Cabling — Cat6, Fiber, Network Infrastructure for CT Contractors",
+  title: "Low Voltage & Structured Cabling, Connecticut",
   description:
     "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
+  alternates: { canonical: "/low-voltage" },
 };
 
 /**
@@ -33,6 +35,21 @@ export const metadata: Metadata = {
 export default function LowVoltagePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Low Voltage & Cabling",
+          description:
+            "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
+          path: "/low-voltage",
+          serviceType: "Low voltage and structured cabling installation",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Low Voltage & Cabling", path: "/low-voltage" },
+        ])}
+      />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}

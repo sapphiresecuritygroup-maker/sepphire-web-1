@@ -4,6 +4,8 @@ import "./globals.css";
 import { GlassNav } from "@/components/layout/glass-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Grain } from "@/components/primitives";
+import { JsonLd } from "@/components/shared/json-ld";
+import { organizationGraph } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -23,9 +25,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://sapphiresecurity.com"),
   title: {
     default:
-      "Sapphire Security — Connecticut Security Cameras, Intercoms & Low Voltage",
+      "Sapphire Security: Cameras, Intercoms & Low Voltage in Connecticut",
     template: "%s | Sapphire Security",
   },
+  alternates: { canonical: "/" },
   description:
     "Akuvox certified installer of security cameras, smart intercoms, and structured cabling. Built like we'd build it for our own home. Serving all of Connecticut, 24/7.",
   openGraph: {
@@ -47,6 +50,7 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="min-h-screen bg-ink text-white antialiased flex flex-col">
+        <JsonLd data={organizationGraph()} />
         <Grain />
         <GlassNav />
         <main className="flex-1">{children}</main>

@@ -6,6 +6,8 @@ import { ServiceRecord } from "@/components/maintenance/service-record";
 import { ServiceSection } from "@/components/maintenance/service-section";
 import { MaintenanceTransitionBand } from "@/components/maintenance/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import {
   anchorNav,
   finalCta,
@@ -15,9 +17,10 @@ import {
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Maintenance & Support — Repair, Retrofit, Service Plans",
+  title: "Security System Maintenance, Repair & Retrofit",
   description:
     "Repair, modernization, and preventative maintenance for security and low voltage systems. Including the ones somebody else installed.",
+  alternates: { canonical: "/maintenance" },
 };
 
 /**
@@ -39,6 +42,21 @@ export const metadata: Metadata = {
 export default function MaintenancePage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Maintenance & Support",
+          description:
+            "Repair, modernization, and preventative maintenance for security and low voltage systems, including systems installed by other companies.",
+          path: "/maintenance",
+          serviceType: "Security and low voltage system maintenance and repair",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Maintenance & Support", path: "/maintenance" },
+        ])}
+      />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}

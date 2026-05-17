@@ -6,6 +6,8 @@ import { ProofSection } from "@/components/security/proof-section";
 import { ServiceSection } from "@/components/security/service-section";
 import { SecurityTransitionBand } from "@/components/security/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import {
   anchorNav,
   finalCta,
@@ -14,9 +16,10 @@ import {
 } from "@/lib/security-content";
 
 export const metadata: Metadata = {
-  title: "Security & Surveillance — Cameras, Intercoms, Access Control",
+  title: "Security Cameras, Intercoms & Access Control",
   description:
     "Akuvox certified installer of 4K surveillance, smart intercoms, intrusion detection, and access control across Connecticut. Cert #AKV-SC-98765, October 2024.",
+  alternates: { canonical: "/security" },
 };
 
 /**
@@ -30,6 +33,21 @@ export const metadata: Metadata = {
 export default function SecurityPage() {
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          name: "Security & Surveillance",
+          description:
+            "Installation of 4K security cameras, smart intercoms, intrusion detection, and access control across Connecticut.",
+          path: "/security",
+          serviceType: "Security camera and surveillance installation",
+        })}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Security & Surveillance", path: "/security" },
+        ])}
+      />
       <PageHero
         eyebrow={hero.eyebrow}
         title={hero.title}

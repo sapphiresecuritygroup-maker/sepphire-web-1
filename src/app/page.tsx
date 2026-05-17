@@ -9,7 +9,9 @@ import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { TransitionBand } from "@/components/home/transition-band";
 import { WhySapphireSection } from "@/components/home/why-sapphire-section";
 import { FinalCta } from "@/components/shared/final-cta";
+import { JsonLd } from "@/components/shared/json-ld";
 import { finalCta } from "@/lib/home-content";
+import { webPageSchema } from "@/lib/schema";
 
 /**
  * Home page — E3 "Cinematic Engineering".
@@ -19,6 +21,14 @@ import { finalCta } from "@/lib/home-content";
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={webPageSchema({
+          name: "Sapphire Security",
+          description:
+            "Akuvox certified installer of security cameras, smart intercoms, and structured cabling, serving all of Connecticut.",
+          path: "/",
+        })}
+      />
       <Hero />
       <SystemSection />
       <CounterSection />
