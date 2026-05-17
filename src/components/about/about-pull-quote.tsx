@@ -8,7 +8,7 @@ import { pullQuote } from "@/lib/about-content";
  */
 export function AboutPullQuote() {
   return (
-    <Section bg="white">
+    <Section bg="paper">
       <Container>
         <PullQuoteFull
           quote={pullQuote.quote}

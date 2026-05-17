@@ -73,6 +73,17 @@ export const certifications = {
       "Sapphire is certified by Akuvox to design, install, and service their full intercom range. Cert # AKV-SC-98765, issued October 2024. One of a small group of certified installers in Connecticut, and the credential that lets us spec the right intercom system instead of the only one we know.",
     certNumber: "AKV-SC-98765",
     certDate: "October 2024",
+    // The actual certificate document, shown gallery-framed and click-to-zoom.
+    // Source asset: agents/sapphire/assets/certificates/Certified installer.jpeg
+    // 1024x559 is crisp for the in-page framed display; the lightbox caps the
+    // image at its natural 1024px width so it never upscales. A higher-res
+    // scan would be needed for a true full-bleed zoom (flagged for Sol).
+    image: {
+      src: "/akuvox-certificate.jpg",
+      width: 1024,
+      height: 559,
+      alt: "Akuvox Certified Installer certificate awarded to Sol Cohen of Sapphire Security, October 15 2024, certificate number AKV-SC-98765.",
+    },
   },
   // Block 2 — Authorized partners. Reuses BrandWordmark inline style (E1).
   brands: {
@@ -90,13 +101,18 @@ export const certifications = {
     ],
     intercomBrands: ["Aiphone", "Akuvox", "ButterflyMX", "Comelit", "Mircom"],
   },
-  // Block 3 — Licensed & Insured (graceful fallback per E2, license # slot TBD).
+  // Block 3 — Licensed & Insured. Credibility statement only, NO license
+  // number displayed. The only license document currently on file is a
+  // New York State license (Sapphire Security Corp, Brooklyn); the
+  // Connecticut license number is pending issuance per the project status
+  // in agents/sapphire/CLAUDE.md ("Awaiting: CT license number"). Do not
+  // display a number here until Sol provides the CT credential. Decision
+  // confirmed with the client 2026-05-17.
   licensed: {
     label: "Licensed · Insured",
     title: "Compliant with Connecticut requirements.",
     body:
       "Sapphire is licensed and insured to perform low-voltage and security work across Connecticut. Documentation provided on request with every quote.",
-    // licenseNumber: "CT-LV-XXXXXX",  // Slot to populate when Sol provides the number.
   },
 } as const;
 
@@ -135,6 +151,10 @@ export const established = {
   title: "Two facts. Both verifiable.",
   intro:
     "Most companies pad an About page with a fake timeline. We do not. Two milestones define the work, both on record.",
+  // Annotation centered on the record rail between the two fact nodes.
+  // 2016 to Oct 2024 is eight years; "of work" reframes the span as labor
+  // (the proof), not just elapsed time. Reads earned, not boastful.
+  spanLabel: "Eight years of work",
   facts: [
     {
       year: "2016",
@@ -151,10 +171,11 @@ export const established = {
   ],
 } as const;
 
-// 7. FINAL CTA
+// 7. FINAL CTA — shared FinalCta primitive: titleLead + gold payoff span.
 export const finalCta = {
   eyebrow: "Solid as Sapphire. Secure as Stone.",
-  title: "Get in touch.",
+  titleLead: "Talk to the person",
+  titleGold: "who does the work.",
   body:
     "Free site assessment. Honest quote. A real person on the phone. That is the whole pitch.",
 } as const;

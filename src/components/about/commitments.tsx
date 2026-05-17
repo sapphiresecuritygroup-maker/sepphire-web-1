@@ -21,7 +21,12 @@ export function AboutCommitments() {
     <Section bg="paper">
       <Container>
         <Reveal>
-          <SectionHeading eyebrow={eyebrow} title={title} intro={intro} />
+          <SectionHeading
+            eyebrow={eyebrow}
+            title={title}
+            deck={intro}
+            tone="light"
+          />
         </Reveal>
 
         <div className="mt-16 max-w-prose md:mt-24">
