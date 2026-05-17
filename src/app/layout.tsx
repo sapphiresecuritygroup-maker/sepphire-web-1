@@ -34,7 +34,8 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   robots: { index: true, follow: true },
-  icons: { icon: "/favicon.ico" },
+  // Favicon is supplied by the src/app/icon.png file convention (the
+  // Sapphire emblem). No explicit `icons` entry, so Next uses that file.
 };
 
 export default function RootLayout({
