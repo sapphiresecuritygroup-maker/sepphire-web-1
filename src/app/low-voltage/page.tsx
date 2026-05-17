@@ -1,24 +1,35 @@
 import type { Metadata } from "next";
-import { WorkflowBlocks } from "@/components/low-voltage/workflow-blocks";
-import { AnchorNav } from "@/components/security/anchor-nav";
-import { PageHero } from "@/components/security/page-hero";
-import { ServiceSection } from "@/components/security/service-section";
-import { FeatureGrid } from "@/components/shared/feature-grid";
+import { AnchorNav } from "@/components/low-voltage/anchor-nav";
+import { GcDossier } from "@/components/low-voltage/gc-dossier";
+import { PageHero } from "@/components/low-voltage/page-hero";
+import { LowVoltageProofSection } from "@/components/low-voltage/proof-section";
+import { ServiceSection } from "@/components/low-voltage/service-section";
+import { LowVoltageTransitionBand } from "@/components/low-voltage/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
-import {
-  anchorNav,
-  finalCta,
-  hero,
-  services,
-  standards,
-} from "@/lib/low-voltage-content";
+import { anchorNav, finalCta, hero, services } from "@/lib/low-voltage-content";
 
 export const metadata: Metadata = {
-  title: "Low Voltage & Cabling — Cat6, Fiber, Network Infrastructure for CT Contractors",
+  title:
+    "Low Voltage & Cabling — Cat6, Fiber, Network Infrastructure for CT Contractors",
   description:
     "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
 };
 
+/**
+ * /low-voltage — E3 "Cinematic Engineering".
+ *
+ * Two-chapter rhythm. Dark engineering chapter: page hero, sticky anchor
+ * sub-nav, three service stages (Structured Cabling, Network, AV Integration),
+ * then the §6 Engineering Blueprint Dossier centerpiece (GC operations:
+ * compliance standards + the Pre-Wire Timeline Gantt). The transition band
+ * joins to the light field chapter (closeout proof tiles). The page bookends
+ * on the dark final CTA.
+ *
+ * E3 differentiation from /security: the engineering accent is teal (#5EEAD4),
+ * not gold; gold stays reserved for /security (Akuvox / certified). The §6
+ * dossier uses a teal blueprint grid and a double hairline frame instead of a
+ * bezel.
+ */
 export default function LowVoltagePage() {
   return (
     <>
@@ -29,32 +40,28 @@ export default function LowVoltagePage() {
         lead={hero.lead}
         ctaLabel={hero.ctaLabel}
       />
-      <AnchorNav items={[...anchorNav]} />
-      {services.map((s, i) => (
-        <ServiceSection
-          key={s.id}
-          data={s}
-          reverse={i % 2 === 1}
-          bg={i % 2 === 0 ? "white" : "paper"}
-        />
-      ))}
-      <FeatureGrid
-        eyebrow="05 — Standards"
-        title="Standards we install to."
-        intro="The cable plant we hand off to your trim crew is built to commercial spec. Every install. No exceptions."
-        items={standards.map((s) => ({
-          number: s.number,
-          title: s.title,
-          body: s.body,
-        }))}
-        bg="paper"
-      />
-      <WorkflowBlocks />
+
+      {/* The anchor strip is sticky only within this wrapper: once the three
+          service stages and the dossier scroll past, the strip releases
+          instead of riding over the light field and the final CTA. */}
+      <div className="relative bg-ink">
+        <AnchorNav items={[...anchorNav]} />
+        {services.map((s, i) => (
+          <ServiceSection key={s.id} data={s} reverse={i % 2 === 1} />
+        ))}
+        <GcDossier />
+      </div>
+
+      <LowVoltageTransitionBand />
+
+      <LowVoltageProofSection />
+
       <FinalCta
         eyebrow={finalCta.eyebrow}
-        title={finalCta.title}
+        titleLead={finalCta.titleLead}
+        titleGold={finalCta.titleGold}
         body={finalCta.body}
-        phoneCaption="Connecticut wide · Trades schedule respected"
+        phoneLine={finalCta.phoneLine}
       />
     </>
   );

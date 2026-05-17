@@ -3,6 +3,11 @@
  * managers). Voice: technical, operational, industry vocabulary, brevity over
  * warmth. No homeowner-friendly explainers.
  *
+ * Voice rules (CLAUDE.md / DESIGN.md):
+ *   - No em-dashes. Commas, periods, colons.
+ *   - Banned: solutions, cutting-edge, state-of-the-art, leverage, best-in-class.
+ *   - Embrace: built, installed, real, clean, certified, inspection-ready.
+ *
  * Tagline: "Precision Wiring. Proven Protection."
  */
 import type { ServiceSectionData } from "./security-content";
@@ -10,8 +15,6 @@ import type { ServiceSectionData } from "./security-content";
 // 1. PAGE HERO
 export const hero = {
   eyebrow: "Services — Low Voltage & Cabling",
-  // Recommended option. Alternatives kept in the page report for one-line
-  // swap before commit.
   title: "Pre-wire that lands inspection-ready.",
   tagline: "Precision Wiring. Proven Protection.",
   lead:
@@ -27,8 +30,8 @@ export const anchorNav = [
 ];
 
 // 3-5. SERVICE SECTIONS. Reuses the ServiceSectionData shape from /security
-// so the same ServiceSection primitive can render them. The `trustNote` field
-// is repurposed for the "Built for ..." audience line.
+// so the same split layout can render them. The `trustNote` field is
+// repurposed for the "Built for ..." audience line.
 export const services: ServiceSectionData[] = [
   {
     id: "cabling",
@@ -119,7 +122,16 @@ export const services: ServiceSectionData[] = [
   },
 ];
 
-// 6a. STANDARDS GRID — Block A of the contractor-specific section
+// 6. GC DOSSIER — heading copy for the §6 centerpiece.
+export const dossier = {
+  pill: "Dossier · GC Operations",
+  title: "We land on your schedule, not in your way.",
+  sub: "Pre-wire planned around the trades calendar, inspection-ready at every gate.",
+  standardsTag: "6A · Compliance standards",
+  workflowTag: "6B · Pre-wire workflow",
+} as const;
+
+// 6A. STANDARDS GRID — Block A of the GC dossier.
 export const standards = [
   {
     number: "01",
@@ -147,35 +159,100 @@ export const standards = [
   },
 ] as const;
 
-// 6b. WORKFLOW BLOCKS — Block B of the contractor-specific section
+// 6B. PRE-WIRE WORKFLOW — Block B, rendered as the Pre-Wire Timeline Gantt.
+//
+// `axisStart` / `axisSpan` map each Sapphire phase onto the GC construction
+// axis (Frame · Rough-in · Drywall · Finish · Close) as a 0-100 percentage,
+// so the horizontal desktop Gantt and the vertical mobile spine read from the
+// same source. `phase` is the short Gantt bar label; `station` is the mobile
+// spine label; `detail` is the one-line description on the spine.
 export const workflow = [
   {
     title: "Pre-wire on the trades schedule.",
     body:
       "We show up when framing is done and ceiling grid is up, not when drywall is closed. The GC sets the date; we land the cable plant before mud.",
+    phase: "Pre-wire",
+    station: "Pre-wire",
+    detail: "Framing done, ceiling grid up. Cable plant landed before mud.",
+    axisStart: 12,
+    axisSpan: 30,
   },
   {
     title: "Rough-in inspection ready.",
     body:
       "Supports placed, fire-stops sealed, plates mounted. We meet the inspector at the rough-in walkthrough so the job moves to finish without surprises.",
+    phase: "Rough-in inspection",
+    station: "Rough-in inspection",
+    detail: "Supports, fire-stops, plates. We meet the inspector at the gate.",
+    axisStart: 34,
+    axisSpan: 24,
   },
   {
     title: "Trim out before handoff.",
     body:
       "Devices installed, terminations tested, network live, AV commissioned. Punch list closed before the GC walks the property with the client.",
+    phase: "Trim out",
+    station: "Trim out",
+    detail: "Devices in, terminations tested, network live, AV commissioned.",
+    axisStart: 64,
+    axisSpan: 22,
   },
   {
     title: "Documentation in the closeout package.",
     body:
       "Labeled patch panels, as-built drawings, equipment serial logs, warranty registrations. Everything the building manager needs on day one.",
+    phase: "Closeout docs",
+    station: "Closeout docs",
+    detail: "As-builts, labels, serial logs, warranties. Day-one ready.",
+    axisStart: 86,
+    axisSpan: 12,
   },
 ] as const;
 
-// 7. FINAL CTA
+// GC construction milestones — the fixed axis the Sapphire phases map onto.
+export const constructionAxis = [
+  "Frame",
+  "Rough-in",
+  "Drywall",
+  "Finish",
+  "Close",
+] as const;
+
+// 8. PROOF TILES — light-field instrument row. The closeout-deliverable angle
+// (what the GC receives), distinct from the §6B process timeline.
+export interface ProofStat {
+  value: string;
+  label: string;
+  desc: string;
+}
+
+export const proofStats: ProofStat[] = [
+  {
+    value: "100%",
+    label: "Drops certified",
+    desc: "Every run channel-tested to EIA/TIA-568, with Fluke DSX reports in the closeout package.",
+  },
+  {
+    value: "As-built",
+    label: "Drawings, every job",
+    desc: "Labeled as-built drawings handed off with the keys. Day-one ready for the building manager.",
+  },
+  {
+    value: "Both ends",
+    label: "Every drop labeled",
+    desc: "Patch panels and faceplates labeled at both ends. No mystery jacks.",
+  },
+];
+
+// 9. FINAL CTA — dark bookend. Restructured to the shared FinalCta shape
+// ({ eyebrow, titleLead, titleGold, body, phoneLine }) so the same component
+// renders /low-voltage and /security. Copy intent preserved: get Sapphire on
+// the schedule before drywall closes the walls.
 export const finalCta = {
   eyebrow: "Pre-wire quote",
-  // Recommended. Alternatives in the report.
-  title: "Before drywall closes the walls.",
+  titleLead: "Before drywall closes",
+  titleGold: "the walls.",
   body:
     "Get Sapphire on the schedule before the rock goes up. We will price the pre-wire from the drawings and land the install on the GC's calendar.",
+  phoneLine: "Connecticut wide · (203) 667-1564 · Trades schedule respected",
 } as const;
