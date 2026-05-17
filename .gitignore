@@ -38,3 +38,6 @@ next-env.d.ts
 
 # Local QA + design-review screenshots
 .qa/
+
+# Temp QA artifacts
+/.tmp/

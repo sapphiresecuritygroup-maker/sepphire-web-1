@@ -1,100 +1,117 @@
-import { AnchorHTMLAttributes, ButtonHTMLAttributes, forwardRef } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  ReactNode,
+} from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * DESIGN.md Buttons (light surface):
- *   Primary:   Ink bg, white text. Hover → Graphite. NO scale, NO shadow.
- *   Secondary: transparent bg, 1px Ink border, Ink text. Hover → Ink bg, white text.
+ * E3 button-in-button. DESIGN.md "Button-in-button":
+ *   pill, padding 9px 9px 9px 26px, weight 600, 15px, gap 16px
+ *   trailing .ic is a 38px circle holding a ~15px icon
  *
- * On dark surface (variant `surface="dark"`):
- *   Primary:   white bg, ink text. Hover → fog bg.
- *   Secondary: transparent bg, 1px white border, white text. Hover → white bg, ink text.
+ * Variants:
+ *   gold  — Gold fill, Ink text. Primary CTA. Hover → Gold-bright, icon nudges.
+ *   ghost — faint white fill, white text, faint border. For dark surfaces.
+ *   dark  — Ink fill, white text. For light surfaces.
  *
- * NEVER gold, never sapphire-blue, never gradient. Monochrome weight only.
- * 6px radius, 14/28 padding desktop, 16/32 padding mobile (larger touch target).
+ * The trailing-icon circle nudging up-right on hover is the signature
+ * interaction. Pass the glyph via `icon`.
  */
-const buttonStyles = cva(
-  // base
-  "inline-flex items-center justify-center gap-2 rounded-md font-sans font-semibold tracking-tight " +
-    "transition-colors duration-200 ease-out focus:outline-none focus-visible:ring-2 " +
-    "focus-visible:ring-offset-2 focus-visible:ring-ink focus-visible:ring-offset-white " +
-    "disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
-  {
-    variants: {
-      variant: {
-        primary: "",
-        secondary: "",
-      },
-      surface: {
-        light: "",
-        dark: "focus-visible:ring-offset-ink focus-visible:ring-white",
-      },
-      size: {
-        md: "text-[15px] px-6 py-3 md:py-3 min-h-[44px]",
-        lg: "text-[16px] px-8 py-4 min-h-[52px]",
-      },
-    },
-    compoundVariants: [
-      {
-        variant: "primary",
-        surface: "light",
-        class: "bg-ink text-white hover:bg-graphite",
-      },
-      {
-        variant: "secondary",
-        surface: "light",
-        class:
-          "bg-transparent text-ink ring-1 ring-inset ring-ink hover:bg-ink hover:text-white",
-      },
-      {
-        variant: "primary",
-        surface: "dark",
-        class: "bg-white text-ink hover:bg-fog",
-      },
-      {
-        variant: "secondary",
-        surface: "dark",
-        class:
-          "bg-transparent text-white ring-1 ring-inset ring-white/40 hover:bg-white hover:text-ink",
-      },
-    ],
-    defaultVariants: {
-      variant: "primary",
-      surface: "light",
-      size: "md",
-    },
-  }
-);
+type ButtonVariant = "gold" | "ghost" | "dark";
 
-type ButtonVariants = VariantProps<typeof buttonStyles>;
-
-type CommonProps = ButtonVariants & {
-  className?: string;
+const variantClass: Record<ButtonVariant, string> = {
+  gold: "bg-gold text-ink border-transparent hover:bg-gold-bright",
+  ghost:
+    "bg-white/[0.03] text-white border-white/[0.16] hover:border-white/40 hover:bg-white/[0.06]",
+  dark: "bg-ink text-white border-transparent hover:bg-graphite-2",
 };
 
-export type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement>;
+const icClass: Record<ButtonVariant, string> = {
+  gold: "bg-ink/[0.16]",
+  ghost: "bg-white/[0.08]",
+  dark: "bg-white/[0.12]",
+};
+
+const base =
+  "group inline-flex items-center gap-4 rounded-full border py-2.5 pl-[26px] pr-2.5 " +
+  "font-sans text-[15px] font-semibold leading-none no-underline " +
+  "transition-[transform,background-color,border-color] duration-[400ms] ease-house " +
+  "active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold " +
+  "focus-visible:ring-offset-2 focus-visible:ring-offset-ink whitespace-nowrap";
+
+function Inner({
+  variant,
+  icon,
+  children,
+}: {
+  variant: ButtonVariant;
+  icon?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <>
+      <span>{children}</span>
+      {icon ? (
+        <span
+          aria-hidden
+          className={cn(
+            "grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full",
+            "transition-transform duration-[400ms] ease-house",
+            "group-hover:translate-x-[3px] group-hover:-translate-y-[2px]",
+            icClass[variant]
+          )}
+        >
+          {icon}
+        </span>
+      ) : null}
+    </>
+  );
+}
+
+type CommonProps = {
+  variant?: ButtonVariant;
+  icon?: ReactNode;
+  className?: string;
+  children: ReactNode;
+};
+
+export type ButtonProps = CommonProps &
+  Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">;
 export type ButtonLinkProps = CommonProps &
-  AnchorHTMLAttributes<HTMLAnchorElement>;
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children">;
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, surface, size, ...rest }, ref) => (
+export function Button({
+  variant = "gold",
+  icon,
+  className,
+  children,
+  ...rest
+}: ButtonProps) {
+  return (
     <button
-      ref={ref}
-      className={cn(buttonStyles({ variant, surface, size }), className)}
+      className={cn(base, variantClass[variant], className)}
       {...rest}
-    />
-  )
-);
-Button.displayName = "Button";
+    >
+      <Inner variant={variant} icon={icon}>
+        {children}
+      </Inner>
+    </button>
+  );
+}
 
-export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
-  ({ className, variant, surface, size, ...rest }, ref) => (
-    <a
-      ref={ref}
-      className={cn(buttonStyles({ variant, surface, size }), className)}
-      {...rest}
-    />
-  )
-);
-ButtonLink.displayName = "ButtonLink";
+export function ButtonLink({
+  variant = "gold",
+  icon,
+  className,
+  children,
+  ...rest
+}: ButtonLinkProps) {
+  return (
+    <a className={cn(base, variantClass[variant], className)} {...rest}>
+      <Inner variant={variant} icon={icon}>
+        {children}
+      </Inner>
+    </a>
+  );
+}

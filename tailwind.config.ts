@@ -1,12 +1,13 @@
 import type { Config } from "tailwindcss";
 
 /**
- * Sapphire Security — Tailwind config.
+ * Sapphire Security — Tailwind config (E3: Cinematic Engineering).
  * Tokens pulled verbatim from DESIGN.md. Do not improvise.
  *
- *   Spacing scale: 2 4 8 12 16 24 32 48 64 96 128 160 only.
- *   Type scale:    DESIGN.md "Type Scale (Strict — Don't Improvise)".
- *   Colors:        DESIGN.md "Refined Color System".
+ *   Colors:   DESIGN.md "Color System" — dark/light chapter groups.
+ *   Type:     DESIGN.md "Type scale" — fluid clamp() for display headings.
+ *   Radius:   DESIGN.md "Border radius scale" — nested bezel radii.
+ *   Easing:   house curve cubic-bezier(0.32,0.72,0,1).
  *
  * Cross-check DESIGN.md before any change.
  */
@@ -22,45 +23,30 @@ const config: Config = {
       lg: "1024px",
       xl: "1280px",
     },
-    // Strict spacing scale per DESIGN.md.
-    spacing: {
-      px: "1px",
-      0: "0px",
-      0.5: "2px",
-      1: "4px",
-      2: "8px",
-      3: "12px",
-      4: "16px",
-      6: "24px",
-      8: "32px",
-      12: "48px",
-      16: "64px",
-      20: "80px",
-      24: "96px",
-      32: "128px",
-      40: "160px",
-      48: "192px",
-    },
     fontFamily: {
       sans: ["var(--font-inter)", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-      // Reserved for Direction C upgrade. Not loaded by default.
-      serif: ["var(--font-fraunces)", "ui-serif", "Georgia", "serif"],
+      mono: ["var(--font-jetbrains-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
     },
     fontSize: {
+      // Mono labels / eyebrows
+      micro: ["10px", { lineHeight: "1.4", letterSpacing: "0.2em", fontWeight: "500" }],
+      "label-sm": ["10px", { lineHeight: "1.4", letterSpacing: "0.16em", fontWeight: "500" }],
+      label: ["11px", { lineHeight: "1.4", letterSpacing: "0.12em", fontWeight: "500" }],
       // Body & UI
-      micro: ["13px", { lineHeight: "1.4", letterSpacing: "0.08em", fontWeight: "600" }],
-      "body-sm": ["15px", { lineHeight: "1.55", fontWeight: "400" }],
-      body: ["17px", { lineHeight: "1.65", fontWeight: "400" }],
-      "body-lg": ["20px", { lineHeight: "1.6", fontWeight: "400" }],
-      // Headings — mobile defaults. Use explicit md: classes for desktop.
-      "h4-m": ["18px", { lineHeight: "1.4", fontWeight: "600" }],
-      h4: ["22px", { lineHeight: "1.4", fontWeight: "600" }],
-      "h3-m": ["22px", { lineHeight: "1.35", fontWeight: "600" }],
-      h3: ["32px", { lineHeight: "1.3", fontWeight: "600" }],
-      "h2-m": ["32px", { lineHeight: "1.2", fontWeight: "600" }],
-      h2: ["56px", { lineHeight: "1.15", fontWeight: "600", letterSpacing: "-0.02em" }],
-      "display-m": ["48px", { lineHeight: "1.1", fontWeight: "600", letterSpacing: "-0.02em" }],
-      display: ["80px", { lineHeight: "1.05", fontWeight: "600", letterSpacing: "-0.03em" }],
+      "body-xs": ["13px", { lineHeight: "1.55", fontWeight: "400" }],
+      "body-sm": ["14.5px", { lineHeight: "1.65", fontWeight: "400" }],
+      body: ["16px", { lineHeight: "1.65", fontWeight: "400" }],
+      "body-lg": ["17px", { lineHeight: "1.7", fontWeight: "400" }],
+      "body-xl": ["18px", { lineHeight: "1.65", fontWeight: "400" }],
+      // Headings — fluid clamp per DESIGN.md type scale
+      "h4": ["21px", { lineHeight: "1.25", fontWeight: "700", letterSpacing: "-0.018em" }],
+      "h3": ["30px", { lineHeight: "1.2", fontWeight: "700", letterSpacing: "-0.022em" }],
+      "h2": ["clamp(34px, 4.6vw, 60px)", { lineHeight: "1.04", fontWeight: "800", letterSpacing: "-0.035em" }],
+      "display": ["clamp(48px, 8vw, 116px)", { lineHeight: "0.96", fontWeight: "800", letterSpacing: "-0.045em" }],
+      "display-cta": ["clamp(40px, 6vw, 84px)", { lineHeight: "0.98", fontWeight: "800", letterSpacing: "-0.045em" }],
+      // Counter / instrument value
+      "counter": ["66px", { lineHeight: "1", fontWeight: "800", letterSpacing: "-0.04em" }],
+      "counter-m": ["48px", { lineHeight: "1", fontWeight: "800", letterSpacing: "-0.04em" }],
     },
     colors: {
       transparent: "transparent",
@@ -68,61 +54,91 @@ const config: Config = {
       inherit: "inherit",
       white: "#FFFFFF",
       black: "#000000",
-      // Foundation (DESIGN.md "Refined Color System")
+      // Dark chapter
       ink: {
-        DEFAULT: "#0A0E1A",
-        deep: "#060F24",
+        DEFAULT: "#080B14",
+        2: "#0C1120",
       },
-      graphite: "#1C2230",
-      slate: "#4A5366",
-      mist: "#8B92A3",
+      graphite: {
+        DEFAULT: "#141A28",
+        2: "#1B2333",
+      },
+      sapphire: "#0B2545",
+      // Light chapter
+      paper: {
+        DEFAULT: "#F6F7F9",
+        2: "#FFFFFF",
+      },
       fog: "#E5E8EE",
-      paper: "#F7F8FA",
-      // Brand
-      sapphire: {
-        DEFAULT: "#0B2545",
-        deep: "#060F24",
-      },
-      // Accent — used like saffron in a dish. Strictly limited.
+      // Text
+      mist: "#8B92A3",
+      slate: "#5A6478",
+      // Accent
       gold: {
         DEFAULT: "#C9A961",
-        muted: "#A88B45",
+        bright: "#E2C988",
       },
     },
     borderRadius: {
       none: "0",
-      DEFAULT: "6px",
-      sm: "4px",
-      md: "6px",
-      lg: "8px",
-      xl: "12px",
+      sm: "6px",
+      DEFAULT: "12px",
+      core: "15px",
+      "core-lg": "17px",
+      stage: "19px",
+      "stage-lg": "21px",
+      bezel: "24px",
+      "bezel-lg": "26px",
+      "bezel-xl": "28px",
       full: "9999px",
     },
     extend: {
+      spacing: {
+        // Bezel padding + section rhythm values used across E3
+        1.75: "7px",
+        18: "72px",
+        21: "84px",
+        33: "130px",
+        38: "150px",
+        50: "200px",
+      },
       maxWidth: {
         content: "1280px",
         reading: "720px",
-        prose: "65ch",
+        prose: "52ch",
       },
       letterSpacing: {
-        eyebrow: "0.08em",
+        eyebrow: "0.2em",
+        label: "0.16em",
+      },
+      transitionTimingFunction: {
+        house: "cubic-bezier(0.32, 0.72, 0, 1)",
       },
       transitionDuration: {
-        DEFAULT: "200ms",
+        DEFAULT: "300ms",
+      },
+      backdropBlur: {
+        nav: "20px",
       },
       keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(12px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        "ring-pulse": {
+          "0%,100%": { transform: "scale(1)", opacity: "0.6" },
+          "50%": { transform: "scale(1.18)", opacity: "0" },
         },
-        "fade-in": {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
+        "pulse-travel": {
+          "0%": { offsetDistance: "0%", opacity: "0" },
+          "7%": { opacity: "1" },
+          "90%": { opacity: "1" },
+          "100%": { offsetDistance: "100%", opacity: "0" },
+        },
+        "map-ping": {
+          "0%,86%,100%": { opacity: "1" },
+          "40%,60%": { opacity: "0.3" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.6s ease-out both",
-        "fade-in": "fade-in 0.4s ease-out both",
+        "ring-pulse": "ring-pulse 3.4s cubic-bezier(0.32,0.72,0,1) infinite",
+        "map-ping": "map-ping 3.6s cubic-bezier(0.32,0.72,0,1) infinite",
       },
     },
   },

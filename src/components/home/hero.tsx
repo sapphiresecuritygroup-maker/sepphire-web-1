@@ -1,103 +1,144 @@
-import { ReactNode } from "react";
-import { ArrowRight, Phone } from "lucide-react";
-import { ButtonLink, Container, Eyebrow, Reveal } from "@/components/primitives";
+import Image from "next/image";
+import { ArrowRight, Clock, MapPin, Phone, ShieldCheck, Target } from "lucide-react";
+import { ButtonLink, Container, EyebrowPill, Reveal } from "@/components/primitives";
 import { hero } from "@/lib/home-content";
 import { site, telHref } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 /**
- * Hero section.
- *
- * Background is a slot prop. Default = solid Ink (#0A0E1A). Future state can
- * pass <HeroImage src="..." /> with the DESIGN.md gradient overlay baked in,
- * with zero changes to the rest of this component.
- *
- * Layout: full-viewport flex column. Eyebrow top, slogan + lead + CTAs
- * vertically centered, trust badges anchored at bottom with a thin top divider.
+ * E3 hero. Cinematic blue-hour photo, single constructed bottom-up gradient,
+ * sapphire glow rising from bottom-left, one camera annotation ornament.
+ * Content sits bottom-aligned: eyebrow pill, display H1, lead + CTAs, meta row.
  */
-interface HeroProps {
-  /** Background layer. Render any absolutely-positioned content. Defaults to solid Ink. */
-  background?: ReactNode;
-}
+const BADGE_ICONS = [ShieldCheck, Clock, Target, MapPin];
 
-export function Hero({ background }: HeroProps) {
+export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-ink text-white">
-      {/* Background slot. Layer behind the content. */}
-      <div className="absolute inset-0 z-0" aria-hidden>
-        {background ?? <div className="absolute inset-0 bg-ink" />}
+    <section className="relative flex min-h-[100dvh] flex-col justify-end overflow-hidden pb-16 pt-28 md:pt-0">
+      {/* Photo — desktop keeps the landscape framing; mobile gets a
+          portrait-tuned crop of the same image so the house and eave
+          camera stay composed on a 375px viewport. */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/hero-home.png"
+          alt="A Connecticut home at blue hour with warm window light and a security camera on the eave"
+          fill
+          priority
+          sizes="100vw"
+          className="hidden object-cover object-[center_38%] md:block"
+        />
+        <Image
+          src="/hero-home-mobile.png"
+          alt="A Connecticut home at blue hour with warm window light"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[42%_center] md:hidden"
+        />
+        {/* Single constructed gradient — bottom-up + soft top fade for the nav */}
+        <div
+          aria-hidden
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(8,11,20,0.55) 0%, rgba(8,11,20,0) 22%, rgba(8,11,20,0) 42%, rgba(8,11,20,0.82) 78%, #080B14 100%)",
+          }}
+        />
       </div>
 
-      {/* Content layer. min-h ensures hero fills the viewport minus the
-          16/20px header height. 90vh on mobile, full vh from md up. */}
-      <Container className="relative z-10 flex min-h-[calc(90vh-4rem)] flex-col pt-24 pb-12 md:min-h-[calc(100vh-5rem)] md:pt-32 md:pb-16 lg:pb-20">
+      {/* Atmospheric sapphire glow, bottom-left */}
+      <div
+        aria-hidden
+        className="absolute -bottom-50 -left-50 z-[1] h-[600px] w-[900px] blur-[20px]"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(36,74,128,0.32) 0%, transparent 65%)",
+        }}
+      />
+
+      {/* Camera annotation — the single ornament. Hidden on mobile, where
+          a 375px viewport leaves no clear zone and it collides with the H1. */}
+      <div className="absolute right-[6%] top-[21%] z-[6] hidden items-center md:right-[14%] md:top-[30%] md:flex">
+        <span className="relative h-11 w-11 rounded-full border border-gold/85">
+          <span className="absolute -inset-2 animate-ring-pulse rounded-full border border-gold/25" />
+          <span className="absolute inset-[18px] rounded-full bg-gold shadow-[0_0_12px_#C9A961]" />
+        </span>
+        <span className="h-px w-7 bg-gradient-to-r from-gold/70 to-gold/20 md:w-16" />
+        <span className="rounded-sm border border-gold/30 bg-ink/70 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-gold backdrop-blur-sm">
+          {hero.annotation.id}
+          <b className="mt-0.5 block text-[9px] font-normal text-white/55">
+            {hero.annotation.spec}
+          </b>
+        </span>
+      </div>
+
+      <Container className="relative z-[5]">
         <Reveal>
-          <Eyebrow tone="white">{hero.eyebrow}</Eyebrow>
+          <EyebrowPill className="mb-7">{hero.eyebrow}</EyebrowPill>
         </Reveal>
 
-        <div className="flex flex-1 flex-col justify-center py-16 md:py-20">
-          <Reveal delay={0.05}>
-            <h1 className="max-w-prose text-display-m md:text-display text-white text-balance">
-              {hero.title}
-            </h1>
-          </Reveal>
+        <Reveal delay={0.08}>
+          <h1 className="max-w-[16ch] text-display text-white text-balance">
+            {hero.titleLead}
+            <br />
+            <span className="text-gold">{hero.titleGold}</span>
+          </h1>
+        </Reveal>
 
-          <Reveal delay={0.1}>
-            <p className="mt-10 max-w-prose text-body-lg text-white/75">
-              {hero.lead}
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.15}>
-            <div className="mt-12 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-              <ButtonLink
-                href={telHref}
-                surface="dark"
-                size="lg"
-                aria-label={`Call Sapphire Security at ${site.phone.display}`}
-                className="tabular-nums"
-              >
-                <Phone className="h-4 w-4" strokeWidth={2} />
-                Call {site.phone.display}
-              </ButtonLink>
-              <ButtonLink
-                href="#services"
-                surface="dark"
-                variant="secondary"
-                size="lg"
-              >
-                Explore services
-                <ArrowRight className="h-4 w-4" strokeWidth={2} />
-              </ButtonLink>
+        <div className="mt-11 grid items-end gap-8 md:grid-cols-[1.35fr_1fr] md:gap-16">
+          <div className="hidden md:block" />
+          <Reveal delay={0.16}>
+            <div>
+              <p className="mb-6 max-w-[40ch] text-body-lg text-white/[0.78]">
+                {hero.lead}
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <ButtonLink
+                  href={telHref}
+                  variant="gold"
+                  className="tabular-nums"
+                  aria-label={`Call Sapphire Security at ${site.phone.display}`}
+                  icon={
+                    <Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />
+                  }
+                >
+                  Call {site.phone.display}
+                </ButtonLink>
+                <ButtonLink
+                  href="#system"
+                  variant="ghost"
+                  icon={
+                    <ArrowRight className="h-[15px] w-[15px]" strokeWidth={2.4} />
+                  }
+                >
+                  Explore the system
+                </ButtonLink>
+              </div>
             </div>
           </Reveal>
         </div>
 
-        <Reveal delay={0.2}>
-          <TrustBadgeRow />
+        <Reveal delay={0.24}>
+          <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 md:flex-row md:items-center md:justify-between md:gap-6">
+            <div className="flex flex-wrap gap-x-7 gap-y-3">
+              {hero.badges.map((badge, i) => {
+                const Icon = BADGE_ICONS[i];
+                return (
+                  <span
+                    key={badge}
+                    className="flex items-center gap-2.5 text-body-xs font-medium text-white/[0.72]"
+                  >
+                    <Icon className="h-[15px] w-[15px] text-gold" strokeWidth={2} />
+                    {badge}
+                  </span>
+                );
+              })}
+            </div>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+              {hero.coord}
+            </span>
+          </div>
         </Reveal>
       </Container>
     </section>
-  );
-}
-
-function TrustBadgeRow() {
-  return (
-    <div className="border-t border-white/10 pt-8 md:pt-12">
-      <ul className="-mx-3 flex flex-wrap items-center md:flex-nowrap">
-        {hero.badges.map((b, i) => (
-          <li
-            key={b.label}
-            className={cn(
-              "flex items-center gap-2 px-3 py-1 md:py-0",
-              i > 0 && "md:border-l md:border-white/15"
-            )}
-          >
-            <b.icon className="h-4 w-4 text-mist" strokeWidth={2} aria-hidden />
-            <span className="text-[14px] font-medium text-white/85">{b.label}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

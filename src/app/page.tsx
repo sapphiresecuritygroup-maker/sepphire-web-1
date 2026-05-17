@@ -1,31 +1,40 @@
-import { Audiences } from "@/components/home/audiences";
-import { BrandGrid } from "@/components/home/brand-grid";
-import { Capabilities } from "@/components/home/capabilities";
-import { Coverage } from "@/components/home/coverage";
-import { CredibilityStrip } from "@/components/home/credibility-strip";
+import { AudiencesSection } from "@/components/home/audiences-section";
+import { BrandsSection } from "@/components/home/brands-section";
+import { CounterSection } from "@/components/home/counter-section";
+import { CoverageSection } from "@/components/home/coverage-section";
 import { Hero } from "@/components/home/hero";
-import { ServicesOverview } from "@/components/home/services-overview";
-import { Testimonials } from "@/components/home/testimonials";
-import { WhySapphire } from "@/components/home/why-sapphire";
+import { ServicesSection } from "@/components/home/services-section";
+import { SystemSection } from "@/components/home/system-section";
+import { TestimonialsSection } from "@/components/home/testimonials-section";
+import { TransitionBand } from "@/components/home/transition-band";
+import { WhySapphireSection } from "@/components/home/why-sapphire-section";
 import { FinalCta } from "@/components/shared/final-cta";
 import { finalCta } from "@/lib/home-content";
 
+/**
+ * Home page — E3 "Cinematic Engineering".
+ * Two chapters: dark engineering (hero → brands) → transition band →
+ * light field (coverage → testimonials) → dark final-CTA bookend.
+ */
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <CredibilityStrip />
-      <ServicesOverview />
-      <Audiences />
-      <BrandGrid />
-      <Capabilities />
-      <WhySapphire />
-      <Coverage />
-      <Testimonials />
+      <SystemSection />
+      <CounterSection />
+      <ServicesSection />
+      <BrandsSection />
+      <TransitionBand />
+      <CoverageSection />
+      <AudiencesSection />
+      <TestimonialsSection />
+      <WhySapphireSection />
       <FinalCta
         eyebrow={finalCta.eyebrow}
-        title={finalCta.title}
+        titleLead={finalCta.titleLead}
+        titleGold={finalCta.titleGold}
         body={finalCta.body}
+        phoneLine={finalCta.phoneLine}
       />
     </>
   );

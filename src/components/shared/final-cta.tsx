@@ -1,95 +1,91 @@
-import { Mail, MessageSquare, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import {
   ButtonLink,
   Container,
-  Eyebrow,
-  Hairline,
+  EyebrowPill,
   Reveal,
 } from "@/components/primitives";
-import { mailHref, site, smsHref, telHref } from "@/lib/site";
+import { site, smsHref, telHref } from "@/lib/site";
 
 /**
- * Closing emphasis section, shared across pages. Dark Ink surface (one of the
- * two allowed dark sections per DESIGN.md — the other is the Home hero).
- *
- * Always renders the full phone number at display weight as the unmissable
- * fallback contact. Eyebrow / title / body are page-specific and passed in.
+ * E3 final CTA — dark bookend. DESIGN.md: dark section, amber radial glow,
+ * mono eyebrow pill, gold-span H2, gold + ghost button-in-button, mono phone
+ * line. Shared across all pages; copy is passed in.
  */
 interface FinalCtaProps {
   eyebrow: string;
-  title: string;
+  titleLead: string;
+  titleGold: string;
   body: string;
-  /** Optional override for the "phone tagline" caption under the big number. */
-  phoneCaption?: string;
+  phoneLine: string;
 }
 
 export function FinalCta({
   eyebrow,
-  title,
+  titleLead,
+  titleGold,
   body,
-  phoneCaption = "24/7 emergency response · All of Connecticut",
+  phoneLine,
 }: FinalCtaProps) {
   return (
-    <section className="bg-ink text-white">
-      <Container>
-        <div className="py-32 md:py-48">
+    <section className="relative overflow-hidden bg-ink py-21 md:pb-33 md:pt-38">
+      {/* amber glow, top-center */}
+      <div
+        aria-hidden
+        className="absolute left-1/2 top-0 z-0 h-[700px] w-[1000px] -translate-x-1/2 -translate-y-[40%] blur-[10px]"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(201,169,97,0.1) 0%, transparent 62%)",
+        }}
+      />
+      <Container className="relative z-[2]">
+        <div className="flex flex-col items-center text-center">
           <Reveal>
-            <div className="max-w-prose">
-              <Eyebrow tone="gold">{eyebrow}</Eyebrow>
-              <h2 className="mt-6 text-h2-m md:text-h2 text-white text-balance">
-                {title}
-              </h2>
-              <Hairline tone="gold" className="mt-8" />
-              <p className="mt-8 text-body-lg text-white/75">{body}</p>
-            </div>
+            <EyebrowPill className="mb-8">{eyebrow}</EyebrowPill>
           </Reveal>
-
-          <Reveal delay={0.1}>
-            <div className="mt-12 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <Reveal delay={0.08}>
+            <h2 className="max-w-[16ch] text-display-cta text-white text-balance">
+              {titleLead} <span className="text-gold">{titleGold}</span>
+            </h2>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mt-7 max-w-[52ch] text-body-xl text-white/[0.65]">
+              {body}
+            </p>
+          </Reveal>
+          <Reveal delay={0.24}>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
               <ButtonLink
                 href={telHref}
-                surface="dark"
-                size="lg"
+                variant="gold"
                 className="tabular-nums"
                 aria-label={`Call Sapphire Security at ${site.phone.display}`}
+                icon={<Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />}
               >
-                <Phone className="h-4 w-4" strokeWidth={2} />
                 Call {site.phone.display}
               </ButtonLink>
               <ButtonLink
                 href={smsHref}
-                surface="dark"
-                variant="secondary"
-                size="lg"
+                variant="ghost"
+                icon={
+                  <ArrowUpRight
+                    className="h-[15px] w-[15px]"
+                    strokeWidth={2.4}
+                  />
+                }
               >
-                <MessageSquare className="h-4 w-4" strokeWidth={2} />
-                Text us
-              </ButtonLink>
-              <ButtonLink
-                href={mailHref}
-                surface="dark"
-                variant="secondary"
-                size="lg"
-              >
-                <Mail className="h-4 w-4" strokeWidth={2} />
-                Email
+                Text us instead
               </ButtonLink>
             </div>
           </Reveal>
-
-          <Reveal delay={0.15}>
-            <div className="mt-24 md:mt-32 border-t border-white/10 pt-12">
-              <p className="text-micro uppercase tracking-eyebrow text-mist">
-                Or just dial the number
-              </p>
-              <a
-                href={telHref}
-                className="mt-6 inline-block text-[40px] md:text-[64px] font-semibold leading-none tracking-tight tabular-nums text-white hover:text-fog transition-colors"
-              >
-                {site.phone.display}
-              </a>
-              <p className="mt-6 text-body-sm text-mist">{phoneCaption}</p>
-            </div>
+          <Reveal delay={0.32}>
+            <p className="mt-10 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.1em] text-white/45">
+              <span
+                aria-hidden
+                className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_10px_#C9A961]"
+              />
+              {phoneLine}
+            </p>
           </Reveal>
         </div>
       </Container>

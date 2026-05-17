@@ -3,38 +3,39 @@
 @tailwind utilities;
 
 /*
- * Sapphire Security — editorial base styles.
+ * Sapphire Security — E3 "Cinematic Engineering" base styles.
  * Constraints from DESIGN.md:
- *   body 17px / 1.65 line-height, Ink color on White/Paper canvas
- *   no dark-mode auto-switch
+ *   body 16px / 1.65, white text on Ink canvas (dark-first)
+ *   Inter for language, JetBrains Mono for labels/numbers
  *   tabular-nums on numeric runs
- *   selection in ink/paper, not blue
+ *   house easing curve cubic-bezier(0.32,0.72,0,1)
  */
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  font-feature-settings: "cv11", "ss01", "ss03";
+  font-feature-settings: "cv11", "ss01";
 }
 
 body {
-  color: #0a0e1a;
-  background: #ffffff;
+  color: #ffffff;
+  background: #080b14;
   font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
-  font-size: 17px;
+  font-size: 16px;
   line-height: 1.65;
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #0a0e1a;
-  color: #ffffff;
+  background-color: #c9a961;
+  color: #080b14;
 }
 
-/* Tabular figures on dates and stats. */
+/* Tabular figures on dates, stats, technical numerals. */
 .tabular,
 time,
 .tabular-nums {
@@ -42,7 +43,6 @@ time,
 }
 
 @layer base {
-  /* Hide arrows on number inputs (we may not use them, but if we do, no UA chrome). */
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;
@@ -56,5 +56,116 @@ time,
   }
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  /*
+   * Film grain — fixed overlay, never scrolls. DESIGN.md "Film grain is global."
+   * Rendered by the <Grain /> primitive; this utility holds the texture.
+   */
+  .e3-grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  }
+
+  /* Grain-dot texture for dark stage cores (radial dot grid). */
+  .e3-dotgrid {
+    background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px
+    );
+    background-size: 34px 34px;
+  }
+
+  /* Square grid texture for light-chapter viz cores. */
+  .e3-gridlines {
+    background-image:
+      linear-gradient(rgba(10, 14, 26, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 14, 26, 0.04) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Square grid texture for dark-chapter viz cores. */
+  .e3-gridlines-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  /* Horizontal snap scroller — testimonials carousel. Custom subtle
+     scrollbar for affordance; drag handled by the component. */
+  .e3-scroll {
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(10, 14, 26, 0.28) transparent;
+  }
+  .e3-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+  .e3-scroll::-webkit-scrollbar-track {
+    background: rgba(10, 14, 26, 0.06);
+    border-radius: 999px;
+  }
+  .e3-scroll::-webkit-scrollbar-thumb {
+    background: rgba(10, 14, 26, 0.28);
+    border-radius: 999px;
+  }
+  .e3-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 14, 26, 0.42);
+  }
+  .e3-snap {
+    scroll-snap-align: start;
+  }
+
+  /* Dark-stage horizontal scroller — system diagram on mobile. Light thumb
+     for affordance against the Ink core. */
+  .e3-scroll-dark {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  }
+  .e3-scroll-dark::-webkit-scrollbar {
+    height: 6px;
+  }
+  .e3-scroll-dark::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+  }
+  .e3-scroll-dark::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+  }
+  .e3-scroll-dark::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.34);
+  }
+}
+
+/* Isometric-diagram data pulse — travels an offset-path. Applied via inline
+   style on <circle data-pulse> elements in the system diagram. */
+@keyframes pulse-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  7% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-pulse] {
+    animation: none !important;
+    opacity: 0 !important;
   }
 }

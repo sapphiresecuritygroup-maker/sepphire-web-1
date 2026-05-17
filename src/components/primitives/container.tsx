@@ -2,12 +2,11 @@ import { HTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * DESIGN.md content widths:
- *   wide grid:  max-w-content (1280px)
- *   reading:    max-w-reading (720px)
- *   prose:      max-w-prose   (65ch)
+ * E3 container. DESIGN.md: max-width 1280px, padding 40px desktop / 20px mobile.
  *
- * Horizontal padding scales: 24 mobile → 32 md → 48 lg.
+ *   wide    — full 1280px (default)
+ *   reading — 720px
+ *   prose   — 52ch
  */
 type ContainerWidth = "wide" | "reading" | "prose";
 
@@ -25,7 +24,7 @@ export function Container({ width = "wide", className, ...rest }: ContainerProps
   return (
     <div
       className={cn(
-        "mx-auto w-full px-6 md:px-8 lg:px-12",
+        "mx-auto w-full px-5 md:px-10",
         widthClass[width],
         className
       )}
