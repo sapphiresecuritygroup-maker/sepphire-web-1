@@ -54,7 +54,36 @@ export function FinalCta({
             </p>
           </Reveal>
           <Reveal delay={0.24}>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
+            {/* Phone tap-target. Whole readout is a tel: link so the
+                entire block is a single big touch target on mobile.
+                Gold-edged double bezel signals "primary action" the
+                same way the principal credential plate does on /about. */}
+            <a
+              href={telHref}
+              aria-label={`Call Sapphire Security at ${site.phone.display}`}
+              className={
+                "group mt-10 block rounded-bezel border border-gold/45 " +
+                "bg-[linear-gradient(155deg,rgba(201,169,97,0.12),transparent_62%)] " +
+                "p-1.75 transition-[border-color,transform] duration-[400ms] " +
+                "ease-house hover:border-gold/70 active:scale-[0.99] " +
+                "focus:outline-none focus-visible:ring-2 focus-visible:ring-gold " +
+                "focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              }
+            >
+              <div className="rounded-core-lg border border-white/[0.06] bg-graphite/80 px-7 py-5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] sm:px-9 sm:py-6">
+                <div className="flex flex-col items-center gap-1.5">
+                  <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-gold/85">
+                    Tap to call
+                  </span>
+                  <span className="font-sans text-[34px] font-semibold leading-none tracking-tight tabular-nums text-white sm:text-[42px]">
+                    {site.phone.display}
+                  </span>
+                </div>
+              </div>
+            </a>
+          </Reveal>
+          <Reveal delay={0.3}>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
               <ButtonLink
                 href={telHref}
                 variant="gold"
@@ -74,11 +103,11 @@ export function FinalCta({
                   />
                 }
               >
-                Text us instead
+                Or text us
               </ButtonLink>
             </div>
           </Reveal>
-          <Reveal delay={0.32}>
+          <Reveal delay={0.36}>
             <p className="mt-10 flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.1em] text-white/45">
               <span
                 aria-hidden
