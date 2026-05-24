@@ -1,5 +1,11 @@
-import { Container, EyebrowPill, Reveal } from "@/components/primitives";
-import { site, telHref } from "@/lib/site";
+import { ArrowUpRight, Phone } from "lucide-react";
+import {
+  ButtonLink,
+  Container,
+  EyebrowPill,
+  Reveal,
+} from "@/components/primitives";
+import { site, smsHref, telHref } from "@/lib/site";
 
 /**
  * E3 /about page hero — dark ink chapter opener.
@@ -21,6 +27,15 @@ interface AboutHeroProps {
   eyebrow: string;
   title: string;
   lead: string;
+  /**
+   * Optional above-fold CTAs. Per the original /about composition the page
+   * deliberately omitted a hero CTA so the page could read as a story; the
+   * client has since asked for stronger drive-to-action site-wide, so when
+   * these props are passed the hero renders Call + text buttons below the
+   * lead. Leave undefined to preserve the original CTA-free hero.
+   */
+  primaryCtaLabel?: string;
+  secondaryCtaLabel?: string;
 }
 
 /** Faint engraved credential-seal backdrop. Purely decorative. */
@@ -109,7 +124,13 @@ function SealBackdrop() {
   );
 }
 
-export function AboutHero({ eyebrow, title, lead }: AboutHeroProps) {
+export function AboutHero({
+  eyebrow,
+  title,
+  lead,
+  primaryCtaLabel,
+  secondaryCtaLabel,
+}: AboutHeroProps) {
   // title is "The work behind the badge." — gold span on the payoff.
   const titleGold = "the badge.";
   const titleLead = title.replace(titleGold, "").trimEnd();
@@ -164,6 +185,36 @@ export function AboutHero({ eyebrow, title, lead }: AboutHeroProps) {
             {lead}
           </p>
         </Reveal>
+
+        {primaryCtaLabel ? (
+          <Reveal delay={0.22}>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <ButtonLink
+                href={telHref}
+                variant="gold"
+                className="tabular-nums"
+                aria-label={`Call Sapphire Security at ${site.phone.display}`}
+                icon={<Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />}
+              >
+                {primaryCtaLabel}
+              </ButtonLink>
+              {secondaryCtaLabel ? (
+                <ButtonLink
+                  href={smsHref}
+                  variant="ghost"
+                  icon={
+                    <ArrowUpRight
+                      className="h-[15px] w-[15px]"
+                      strokeWidth={2.4}
+                    />
+                  }
+                >
+                  {secondaryCtaLabel}
+                </ButtonLink>
+              ) : null}
+            </div>
+          </Reveal>
+        ) : null}
       </Container>
 
       <Container className="absolute inset-x-0 bottom-0 z-[5] pb-8">
@@ -186,6 +237,7 @@ export function AboutHero({ eyebrow, title, lead }: AboutHeroProps) {
               href={telHref}
               className="flex items-center gap-2.5 font-mono text-[12px] uppercase tracking-[0.12em] text-white/45 transition-colors duration-300 ease-house hover:text-white"
             >
+              <Phone className="h-[13px] w-[13px]" strokeWidth={2.2} />
               <span className="tabular-nums">{site.phone.display}</span>
             </a>
           </div>

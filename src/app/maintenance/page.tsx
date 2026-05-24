@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { AnchorNav } from "@/components/maintenance/anchor-nav";
 import { PageHero } from "@/components/maintenance/page-hero";
 import { MaintenanceProofSection } from "@/components/maintenance/proof-section";
@@ -6,7 +7,9 @@ import { ServiceRecord } from "@/components/maintenance/service-record";
 import { ServiceSection } from "@/components/maintenance/service-section";
 import { MaintenanceTransitionBand } from "@/components/maintenance/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
+import { InlineCta } from "@/components/shared/inline-cta";
 import { JsonLd } from "@/components/shared/json-ld";
+import { MidPageCta } from "@/components/shared/mid-page-cta";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import {
   anchorNav,
@@ -71,14 +74,37 @@ export default function MaintenancePage() {
       <div className="relative bg-ink">
         <AnchorNav items={[...anchorNav]} />
         {services.map((s, i) => (
-          <ServiceSection key={s.id} data={s} reverse={i % 2 === 1} />
+          <Fragment key={s.id}>
+            <ServiceSection data={s} reverse={i % 2 === 1} />
+            {/* Mid-stack inline CTA after the 2nd service (Retrofit) to
+                give the reader a way to act before the §6 Service Record. */}
+            {i === 1 ? (
+              <InlineCta
+                tone="dark"
+                hook="Inherited a system? We will assess it."
+              />
+            ) : null}
+          </Fragment>
         ))}
         <ServiceRecord />
       </div>
 
+      <MidPageCta
+        eyebrow="System assessment"
+        titleLead="Inherited a system?"
+        titleGold="Let's see what you have."
+        body="One visit, a clear writeup, a fixed quote. Then it runs, and it stays that way."
+        tone="dark"
+      />
+
       <MaintenanceTransitionBand />
 
       <MaintenanceProofSection />
+
+      <InlineCta
+        tone="light"
+        hook="Make the system yours."
+      />
 
       <FinalCta
         eyebrow={finalCta.eyebrow}

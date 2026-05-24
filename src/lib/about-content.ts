@@ -26,7 +26,7 @@ export const hero = {
   // Chosen variation B from build-time hero deliberation.
   title: "The work behind the badge.",
   lead:
-    "A Connecticut operator, certified to install what we sell. Owner-led since 2016, Akuvox certified since 2024.",
+    "Akuvox certified, ten years in the trade. Sol Cohen and Yonatan Kadosh, partners, bringing Sapphire to Connecticut.",
   // No ctaLabel: page is the story, not the conversion. CTA lives in final section.
 } as const;
 
@@ -66,7 +66,7 @@ export const story = {
       monogram: "Y",
       credLines: [
         "Akuvox Certified Installer · CT",
-        "Connecticut operations · Partner since founding",
+        "Connecticut partner · Co-founder, CT operation",
       ],
       portrait: undefined,
     },
@@ -75,7 +75,7 @@ export const story = {
   paragraphs: [
     "Sapphire exists because most security work in Connecticut gets done by people who learned one system and sell that system to every property. Sol Cohen and Yonatan Kadosh founded the Connecticut operation to do the opposite, spec the right system for the building, install it clean, and pick up the phone when it stops working.",
     "Ten years on, the work is hands-on and the credentials are real. Akuvox certification, October 2024. Authorized installer for Hikvision, Axis, Hanwha Vision, Invid, Samsung, Digital Watchdog, Aiphone, ButterflyMX, Comelit, and Mircom. Every drop tested, every termination labeled, every install signed off by the person who pulled the cable.",
-    "Sapphire is local, partner-led, and built to be the company you call once and stay with. Honest quotes, clean installs, real support. That is the work behind the badge.",
+    "Sapphire is partner-led, Connecticut-focused, and built to be the company you call once and stay with. Honest quotes, clean installs, real support. That is the work behind the badge.",
   ],
 } as const;
 
@@ -178,22 +178,23 @@ export const established = {
   intro:
     "Most companies pad an About page with a fake timeline. We do not. Two milestones define the work, both on record.",
   // Annotation centered on the record rail between the two fact nodes.
-  // The rail runs from founding (2016) to certification (Oct 2024): an
-  // eight-year span. "to certified" names what the span measures, so it never
-  // reads as a contradiction of the "10 years in service" figure elsewhere.
-  spanLabel: "Eight years to certified",
+  // The rail spans the 10 years between Sapphire Security Corp's NY founding
+  // (2016) and the Connecticut operation opening (2026). "to Connecticut"
+  // names what the span measures: a decade of trade experience earned in
+  // New York before the partnership opened in CT.
+  spanLabel: "Ten years to Connecticut",
   facts: [
     {
       year: "2016",
-      title: "Founded in Connecticut.",
+      title: "Founded in New York.",
       body:
-        "Independent local operator since day one. Serving Fairfield, Hartford, Litchfield, Middlesex, New Haven, New London, Tolland, and Windham counties.",
+        "Sapphire Security Corp launched in Brooklyn. Ten years of trade experience built before bringing the operation to Connecticut.",
     },
     {
-      year: "Oct 2024",
-      title: "Akuvox Certified Installer.",
+      year: "2026",
+      title: "Connecticut operation opens.",
       body:
-        "Cert # AKV-SC-98765. One of a small group of certified intercom installers in the state, and the credential that lets us spec the right system instead of the one we happen to know.",
+        "Sol Cohen and Yonatan Kadosh, partners. All eight CT counties on the truck route from day one. Akuvox certified since October 2024.",
     },
   ],
 } as const;

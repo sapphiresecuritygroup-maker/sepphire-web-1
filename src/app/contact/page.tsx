@@ -5,6 +5,7 @@ import { ContactTransitionBand } from "@/components/contact/transition-band";
 import { ServiceArea } from "@/components/contact/service-area";
 import { WhatToExpect } from "@/components/contact/what-to-expect";
 import { FinalCta } from "@/components/shared/final-cta";
+import { InlineCta } from "@/components/shared/inline-cta";
 import { JsonLd } from "@/components/shared/json-ld";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { finalCta, hero } from "@/lib/contact-content";
@@ -57,6 +58,8 @@ export default function ContactPage() {
 
       <ServiceArea />
       <WhatToExpect />
+
+      <InlineCta tone="light" hook="Ready when you are." />
 
       <FinalCta
         eyebrow={finalCta.eyebrow}

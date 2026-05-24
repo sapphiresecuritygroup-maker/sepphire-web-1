@@ -110,7 +110,7 @@ export function Hero() {
                     <ArrowRight className="h-[15px] w-[15px]" strokeWidth={2.4} />
                   }
                 >
-                  Explore the system
+                  See how Sapphire works
                 </ButtonLink>
               </div>
             </div>

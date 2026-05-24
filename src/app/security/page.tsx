@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import { AnchorNav } from "@/components/security/anchor-nav";
 import { SecurityBrandsSection } from "@/components/security/brands-section";
 import { PageHero } from "@/components/security/page-hero";
@@ -6,7 +7,9 @@ import { ProofSection } from "@/components/security/proof-section";
 import { ServiceSection } from "@/components/security/service-section";
 import { SecurityTransitionBand } from "@/components/security/transition-band";
 import { FinalCta } from "@/components/shared/final-cta";
+import { InlineCta } from "@/components/shared/inline-cta";
 import { JsonLd } from "@/components/shared/json-ld";
+import { MidPageCta } from "@/components/shared/mid-page-cta";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import {
   anchorNav,
@@ -62,14 +65,38 @@ export default function SecurityPage() {
       <div className="relative bg-ink">
         <AnchorNav items={[...anchorNav]} />
         {services.map((s, i) => (
-          <ServiceSection key={s.id} data={s} reverse={i % 2 === 1} />
+          <Fragment key={s.id}>
+            <ServiceSection data={s} reverse={i % 2 === 1} />
+            {/* Mid-stack inline CTA after the 2nd service (Intercoms) to
+                give the reader a way to act before scrolling through the
+                back half of the service stack. */}
+            {i === 1 ? (
+              <InlineCta
+                tone="dark"
+                hook="Halfway in. Got questions about your property?"
+              />
+            ) : null}
+          </Fragment>
         ))}
       </div>
+
+      <MidPageCta
+        eyebrow="Free site walkthrough"
+        titleLead="Walk the property"
+        titleGold="with us."
+        body="One visit, fixed quote. No subscription, no junior salesperson."
+        tone="dark"
+      />
 
       <SecurityTransitionBand />
 
       <SecurityBrandsSection />
       <ProofSection />
+
+      <InlineCta
+        tone="light"
+        hook="Same install, your property."
+      />
 
       <FinalCta
         eyebrow={finalCta.eyebrow}

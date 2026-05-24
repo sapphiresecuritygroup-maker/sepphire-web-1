@@ -16,7 +16,7 @@ export const hero = {
   titleLead: "Solid as Sapphire.",
   titleGold: "Secure as Stone.",
   lead:
-    "Connecticut's Akuvox certified installer of security, intercoms, and structured cabling. Owner-led since 2016. You call, we pick up.",
+    "Akuvox certified installer of security, intercoms, and structured cabling. Ten years in the trade, now serving all of Connecticut. You call, we pick up.",
   badges: [
     "Akuvox Certified",
     "24/7 Service",
@@ -43,7 +43,7 @@ export const counters = [
     label: "Years in service",
     value: "10",
     unit: "yr",
-    desc: "Owner-led since 2016. Sol still picks up the phone.",
+    desc: "In the trade since 2016. Sol still picks up the phone.",
   },
   {
     label: "CT counties",
@@ -80,7 +80,7 @@ export const services = {
       title: "Security & Surveillance",
       body:
         "Smart 4K IP video, intercoms, intrusion detection, and access control. Built for clarity in daylight and confidence in the dark.",
-      linkLabel: "View security",
+      linkLabel: "See security & surveillance",
       href: "/security",
       viz: "camera" as const,
     },
@@ -91,7 +91,7 @@ export const services = {
       title: "Low Voltage & Cabling",
       body:
         "Cat6, Cat6a, fiber, network racks, and clean AV runs. Pre-wire that landlords, GCs, and homeowners trust to finish on spec.",
-      linkLabel: "View cabling",
+      linkLabel: "See low-voltage & cabling",
       href: "/low-voltage",
       viz: "rack" as const,
     },
@@ -102,7 +102,7 @@ export const services = {
       title: "Maintenance & Support",
       body:
         "Repair, retrofit, and ongoing service. Including the systems somebody else installed and walked away from.",
-      linkLabel: "View maintenance",
+      linkLabel: "See maintenance & support",
       href: "/maintenance",
       viz: "service" as const,
     },
@@ -149,7 +149,7 @@ export const audiences = {
         "Racked network closet",
         "Handoff walk-through",
       ],
-      linkLabel: "View homeowner services",
+      linkLabel: "What we install for homes",
       href: "/security",
       viz: "floorplan" as const,
       vizTag: "ISO · FLOOR PLAN",
@@ -169,7 +169,7 @@ export const audiences = {
         "Trade coordination",
         "Trim & commissioning",
       ],
-      linkLabel: "View contractor services",
+      linkLabel: "What we install for contractors",
       href: "/low-voltage",
       viz: "gantt" as const,
       vizTag: "GANTT · BUILD SCHEDULE",
@@ -189,7 +189,7 @@ export const audiences = {
         "Structured network",
         "Staff training",
       ],
-      linkLabel: "View business services",
+      linkLabel: "What we install for businesses",
       href: "/security",
       viz: "tower" as const,
       vizTag: "ISO · MULTI-TENANT",
@@ -358,6 +358,6 @@ export const finalCta = {
   titleLead: "Talk to the person who",
   titleGold: "runs the company.",
   body:
-    "Call or text Sol directly. We will walk through what you need and what it actually costs. No forms. No funnel. No call center.",
+    "Call or text Sol or Yonatan directly. We will walk through what you need and what it actually costs. No forms. No funnel. No call center.",
   phoneLine: "Available 24/7 · sapphiresecuritygroup@gmail.com",
 } as const;

@@ -76,7 +76,7 @@ export const coverage = {
   title: "Proudly serving all of Connecticut.",
   subtext:
     "From Fairfield County to the Quiet Corner. If you do not see your town, call us. We probably cover it.",
-  ctaLabel: "Call us to confirm coverage",
+  ctaLabel: "Call to check your address",
   counties: [
     "Fairfield",
     "Hartford",

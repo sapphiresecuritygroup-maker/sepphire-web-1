@@ -36,8 +36,8 @@ export function SiteFooter() {
               SAPPHIRE SECURITY GROUP
             </p>
             <p className="mt-4 max-w-[34ch] text-body-sm text-white/[0.55]">
-              Connecticut&apos;s Akuvox certified installer of security,
-              intercoms, and structured cabling. Owner led since 2016.
+              Akuvox certified installer of security, intercoms, and
+              structured cabling. Now serving all of Connecticut.
             </p>
             <p className="mt-6 font-mono text-label uppercase tracking-label text-gold">
               Solid as Sapphire. Secure as Stone.
@@ -89,7 +89,7 @@ export function SiteFooter() {
         {/* Meta line — verbatim E3 mockup footer */}
         <div className="mt-14 border-t border-white/[0.07] pt-8">
           <p className="font-mono text-label uppercase tracking-label text-white/40">
-            Connecticut · Est. {site.established} · Akuvox Cert №
+            Connecticut · Est. NY {site.established} · Akuvox Cert №
             {site.trust.certId} · Licensed &amp; Insured
           </p>
         </div>

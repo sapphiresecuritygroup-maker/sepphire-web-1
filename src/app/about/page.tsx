@@ -7,7 +7,9 @@ import { CertificationsBlock } from "@/components/about/certifications-block";
 import { EstablishedBlock } from "@/components/about/established-block";
 import { StorySpread } from "@/components/about/story-spread";
 import { FinalCta } from "@/components/shared/final-cta";
+import { InlineCta } from "@/components/shared/inline-cta";
 import { JsonLd } from "@/components/shared/json-ld";
+import { MidPageCta } from "@/components/shared/mid-page-cta";
 import { breadcrumbSchema, webPageSchema } from "@/lib/schema";
 import { finalCta, hero } from "@/lib/about-content";
 import { site } from "@/lib/site";
@@ -15,7 +17,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Akuvox Certified Security Installer in Connecticut",
   description:
-    "Owner-led since 2016. Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Licensed, insured, Connecticut. The work behind the badge.",
+    "Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Ten years in the trade. Sol Cohen and Yonatan Kadosh bring Sapphire to Connecticut.",
   alternates: { canonical: "/about" },
 };
 
@@ -40,7 +42,7 @@ export default function AboutPage() {
           type: "AboutPage",
           name: "About Sapphire Security",
           description:
-            "Owner-led since 2016. Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Licensed, insured, Connecticut.",
+            "Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Ten years in the trade. Sol Cohen and Yonatan Kadosh, partners, bringing Sapphire to Connecticut.",
           path: "/about",
         })}
       />
@@ -50,23 +52,48 @@ export default function AboutPage() {
           { name: "About", path: "/about" },
         ])}
       />
-      <AboutHero eyebrow={hero.eyebrow} title={hero.title} lead={hero.lead} />
+      <AboutHero
+        eyebrow={hero.eyebrow}
+        title={hero.title}
+        lead={hero.lead}
+        primaryCtaLabel="Talk to a principal"
+        secondaryCtaLabel="Or text us"
+      />
 
       <StorySpread />
+
+      <InlineCta
+        tone="dark"
+        hook="Talk to Sol or Yonatan directly."
+      />
 
       <AboutTransitionBand />
 
       <AboutPullQuote />
       <CertificationsBlock />
+
+      <MidPageCta
+        eyebrow="Verify and call"
+        titleLead="See the credential."
+        titleGold="Then call to talk."
+        body="Cert # AKV-SC-98765. Akuvox October 2024. Sapphire Security Corp, est. NY 2016."
+        tone="light"
+      />
+
       <AboutCommitments />
       <EstablishedBlock />
+
+      <InlineCta
+        tone="light"
+        hook="Ten years of work. Now in Connecticut."
+      />
 
       <FinalCta
         eyebrow={finalCta.eyebrow}
         titleLead={finalCta.titleLead}
         titleGold={finalCta.titleGold}
         body={finalCta.body}
-        phoneLine={`Connecticut wide · ${site.phone.display} · Owner-led since 2016`}
+        phoneLine={`Connecticut wide · ${site.phone.display} · Partner-led`}
       />
     </>
   );

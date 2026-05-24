@@ -9,7 +9,9 @@ import { TestimonialsSection } from "@/components/home/testimonials-section";
 import { TransitionBand } from "@/components/home/transition-band";
 import { WhySapphireSection } from "@/components/home/why-sapphire-section";
 import { FinalCta } from "@/components/shared/final-cta";
+import { InlineCta } from "@/components/shared/inline-cta";
 import { JsonLd } from "@/components/shared/json-ld";
+import { MidPageCta } from "@/components/shared/mid-page-cta";
 import { finalCta } from "@/lib/home-content";
 import { webPageSchema } from "@/lib/schema";
 
@@ -32,13 +34,28 @@ export default function HomePage() {
       <Hero />
       <SystemSection />
       <CounterSection />
+      <InlineCta
+        tone="dark"
+        hook="Ten years in the trade. Now serving Connecticut."
+      />
       <ServicesSection />
+      <MidPageCta
+        eyebrow="Not sure which you need?"
+        titleLead="Walk it through with us in"
+        titleGold="five minutes."
+        body="Call Sol or Yonatan directly. No funnel, no sales rep, no ticket queue."
+        tone="dark"
+      />
       <BrandsSection />
       <TransitionBand />
       <CoverageSection />
       <AudiencesSection />
       <TestimonialsSection />
       <WhySapphireSection />
+      <InlineCta
+        tone="light"
+        hook="That is how we work. Ready to start?"
+      />
       <FinalCta
         eyebrow={finalCta.eyebrow}
         titleLead={finalCta.titleLead}
