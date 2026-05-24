@@ -30,33 +30,59 @@ export const hero = {
   // No ctaLabel: page is the story, not the conversion. CTA lives in final section.
 } as const;
 
-// 2. STORY SPREAD — the credential block (left) + 3 paragraphs (right).
-// `portrait` is an undefined slot. When Sol delivers a photo, set it here.
+// 2. STORY SPREAD — editorial intro paragraphs on top, two principal cards below.
+// Sapphire's Connecticut entity is a partnership: Sol Cohen + Yonatan Kadosh.
+// Each principal has a `portrait` slot (undefined until a real photo is supplied);
+// the empty state renders the monogram fallback inside StorySpread. Sol's monogram
+// is "S", Yonatan's is "Y" — passed via the `monogram` field so the component
+// stays purely data-driven and no per-principal branching is needed.
+export type Principal = {
+  name: string;
+  role: string;
+  monogram: string;
+  credLines: string[];
+  portrait?: { src: string; alt: string };
+};
+
 export const story = {
-  eyebrow: "01 · The story",
-  // Credential block (LEFT column when no portrait, or beneath portrait caption when present).
-  credential: {
-    name: "Sol Cohen",
-    role: "Founder",
-    credLines: [
-      "Akuvox Certified Installer · CT",
-      "Cert # AKV-SC-98765 · October 2024",
-    ],
-  },
-  // Future-ready: when Sol provides a portrait, populate { src, alt } and StorySpread renders it.
-  portrait: undefined as { src: string; alt: string } | undefined,
-  // RIGHT column — 3 paragraphs, body-lg, line-height 1.7.
+  eyebrow: "01 · The partnership",
+  // Two principals, equal weight. Rendered side-by-side on desktop, stacked
+  // on mobile. The Akuvox credential line is shared (it is the company's
+  // certification, held under the entity), so it appears on both plates.
+  principals: [
+    {
+      name: "Sol Cohen",
+      role: "Co-Founder, Principal",
+      monogram: "S",
+      credLines: [
+        "Akuvox Certified Installer · CT",
+        "Cert # AKV-SC-98765 · October 2024",
+      ],
+      portrait: undefined,
+    },
+    {
+      name: "Yonatan Kadosh",
+      role: "Co-Founder, Partner",
+      monogram: "Y",
+      credLines: [
+        "Akuvox Certified Installer · CT",
+        "Connecticut operations · Partner since founding",
+      ],
+      portrait: undefined,
+    },
+  ] as Principal[],
+  // Editorial intro — 3 paragraphs, body-lg, sits above the principal cards.
   paragraphs: [
-    "Sapphire exists because most security work in Connecticut gets done by people who learned one system and sell that system to every property. Sol Cohen started Sapphire in 2016 to do the opposite, spec the right system for the building, install it clean, and pick up the phone when it stops working.",
+    "Sapphire exists because most security work in Connecticut gets done by people who learned one system and sell that system to every property. Sol Cohen and Yonatan Kadosh founded the Connecticut operation to do the opposite, spec the right system for the building, install it clean, and pick up the phone when it stops working.",
     "Ten years on, the work is hands-on and the credentials are real. Akuvox certification, October 2024. Authorized installer for Hikvision, Axis, Hanwha Vision, Invid, Samsung, Digital Watchdog, Aiphone, ButterflyMX, Comelit, and Mircom. Every drop tested, every termination labeled, every install signed off by the person who pulled the cable.",
-    "Sapphire is local, owner-led, and built to be the company you call once and stay with. Honest quotes, clean installs, real support. That is the work behind the badge.",
+    "Sapphire is local, partner-led, and built to be the company you call once and stay with. Honest quotes, clean installs, real support. That is the work behind the badge.",
   ],
 } as const;
 
 // 3. PULL QUOTE
 export const pullQuote = {
   quote: "Most security installs fail at the cabling. So we start there.",
-  attribution: "Sol Cohen, Founder",
+  attribution: "Sol Cohen, Co-Founder",
 } as const;
 
 // 4. CERTIFICATIONS — three hairline-separated editorial blocks.
