@@ -24,6 +24,20 @@ export const metadata: Metadata = {
   description:
     "Repair, modernization, and preventative maintenance for security and low voltage systems. Including the ones somebody else installed.",
   alternates: { canonical: "/maintenance" },
+  openGraph: {
+    url: "/maintenance",
+    title: "Security System Maintenance, Repair & Retrofit",
+    description:
+      "Repair, modernization, and preventative maintenance for security and low voltage systems. Including the ones somebody else installed.",
+    images: ["/og-default.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security System Maintenance, Repair & Retrofit | Sapphire Security",
+    description:
+      "Repair, modernization, and preventative maintenance. Including the systems somebody else installed and walked away from.",
+    images: ["/og-default.png"],
+  },
 };
 
 /**

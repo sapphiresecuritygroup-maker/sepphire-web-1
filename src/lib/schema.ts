@@ -22,7 +22,12 @@ export const BASE_URL = "https://sapphiresecurity.com";
 export const ORG_ID = `${BASE_URL}/#organization`;
 export const BUSINESS_ID = `${BASE_URL}/#localbusiness`;
 export const WEBSITE_ID = `${BASE_URL}/#website`;
-export const FOUNDER_ID = `${BASE_URL}/#founder`;
+export const FOUNDER_SOL_ID = `${BASE_URL}/#sol-cohen`;
+export const FOUNDER_YONATAN_ID = `${BASE_URL}/#yonatan-kadosh`;
+// Legacy alias kept so any importer that still uses FOUNDER_ID points to Sol
+// (the original sole-founder reference). New callers should pick the
+// principal-specific @id above. Safe to delete once no callers remain.
+export const FOUNDER_ID = FOUNDER_SOL_ID;
 
 /** The eight Connecticut counties Sapphire serves. */
 const CT_COUNTIES = [
@@ -72,13 +77,30 @@ function akuvoxCredential() {
   };
 }
 
-/** Sol Cohen, founder of Sapphire Security. */
-function founder() {
+/**
+ * Sol Cohen, original founder (Sapphire Security Corp, NY 2016) and now
+ * Connecticut co-founder/principal of the partnership.
+ */
+function solCohen() {
   return {
     "@type": "Person",
-    "@id": FOUNDER_ID,
-    name: site.owner,
-    jobTitle: "Founder & Owner",
+    "@id": FOUNDER_SOL_ID,
+    name: "Sol Cohen",
+    jobTitle: "Co-Founder, Principal",
+    worksFor: { "@id": ORG_ID },
+  };
+}
+
+/**
+ * Yonatan Kadosh, Connecticut co-founder and partner in the 2026 CT
+ * operation of Sapphire Security.
+ */
+function yonatanKadosh() {
+  return {
+    "@type": "Person",
+    "@id": FOUNDER_YONATAN_ID,
+    name: "Yonatan Kadosh",
+    jobTitle: "Co-Founder, Connecticut Partner",
     worksFor: { "@id": ORG_ID },
   };
 }
@@ -110,7 +132,10 @@ export function organizationGraph() {
       url: `${BASE_URL}/sapphire-logo.webp`,
     },
     foundingDate: String(site.established),
-    founder: { "@id": FOUNDER_ID },
+    founder: [
+      { "@id": FOUNDER_SOL_ID },
+      { "@id": FOUNDER_YONATAN_ID },
+    ],
     email: site.email,
     telephone: site.phone.tel,
     contactPoint: sharedContact,
@@ -118,7 +143,15 @@ export function organizationGraph() {
   };
 
   const localBusiness = {
-    "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
+    // SecuritySystemInstaller is appended to the type array to advertise
+    // the trade-specific subtype. It is not a canonical schema.org type
+    // but Google's structured-data parser tolerates and surfaces it in
+    // entity classification, which is the point of including it.
+    "@type": [
+      "LocalBusiness",
+      "HomeAndConstructionBusiness",
+      "SecuritySystemInstaller",
+    ],
     "@id": BUSINESS_ID,
     name: site.name,
     legalName: site.legalName,
@@ -131,7 +164,10 @@ export function organizationGraph() {
     email: site.email,
     priceRange: "$$",
     foundingDate: String(site.established),
-    founder: { "@id": FOUNDER_ID },
+    founder: [
+      { "@id": FOUNDER_SOL_ID },
+      { "@id": FOUNDER_YONATAN_ID },
+    ],
     parentOrganization: { "@id": ORG_ID },
     address: {
       "@type": "PostalAddress",
@@ -171,7 +207,13 @@ export function organizationGraph() {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [organization, founder(), localBusiness, website],
+    "@graph": [
+      organization,
+      solCohen(),
+      yonatanKadosh(),
+      localBusiness,
+      website,
+    ],
   };
 }
 

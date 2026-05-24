@@ -8,7 +8,7 @@ import {
   Section,
 } from "@/components/primitives";
 import { coverage } from "@/lib/contact-content";
-import { site, telHref } from "@/lib/site";
+import { telHref } from "@/lib/site";
 
 /**
  * Section 02 of /contact — "Service Area". Light field chapter.
@@ -161,7 +161,6 @@ export function ServiceArea() {
               href={telHref}
               variant="gold"
               className="tabular-nums"
-              aria-label={`Call Sapphire Security at ${site.phone.display}`}
               icon={<Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />}
             >
               {coverage.ctaLabel}

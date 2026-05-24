@@ -35,11 +35,11 @@ export function ContactMethods() {
           <div className="md:col-span-7">
             <ul className="space-y-4">
               {contactMethods.map((m, i) => (
-                <Reveal key={m.label} delay={0.05 + i * 0.05}>
-                  <li>
+                <li key={m.label}>
+                  <Reveal delay={0.05 + i * 0.05}>
                     <a
                       href={m.href}
-                      aria-label={`${m.label} Sapphire Security at ${m.value}`}
+                      aria-label={`${m.label} ${m.value}`}
                       className="group block rounded-bezel border border-white/[0.07] bg-white/[0.025] p-1.75 transition-[border-color] duration-300 ease-house hover:border-gold/40 focus-visible:border-gold/60 focus-visible:outline-none"
                     >
                       <div className="flex min-h-[80px] items-center gap-5 rounded-core-lg bg-graphite px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] md:min-h-[92px] md:gap-6 md:px-7">
@@ -50,7 +50,7 @@ export function ContactMethods() {
                           <m.icon className="h-5 w-5" strokeWidth={1.9} />
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/70">
                             {m.label}
                           </p>
                           {m.label === "Email" ? (
@@ -78,8 +78,8 @@ export function ContactMethods() {
                         {m.note}
                       </p>
                     ) : null}
-                  </li>
-                </Reveal>
+                  </Reveal>
+                </li>
               ))}
             </ul>
           </div>

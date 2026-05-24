@@ -60,7 +60,6 @@ export function FinalCta({
                 same way the principal credential plate does on /about. */}
             <a
               href={telHref}
-              aria-label={`Call Sapphire Security at ${site.phone.display}`}
               className={
                 "group mt-10 block rounded-bezel border border-gold/45 " +
                 "bg-[linear-gradient(155deg,rgba(201,169,97,0.12),transparent_62%)] " +
@@ -88,7 +87,6 @@ export function FinalCta({
                 href={telHref}
                 variant="gold"
                 className="tabular-nums"
-                aria-label={`Call Sapphire Security at ${site.phone.display}`}
                 icon={<Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />}
               >
                 Call {site.phone.display}

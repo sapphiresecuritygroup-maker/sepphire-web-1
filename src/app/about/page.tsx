@@ -15,10 +15,25 @@ import { finalCta, hero } from "@/lib/about-content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Akuvox Certified Security Installer in Connecticut",
+  title: "About: Akuvox Certified, Partner-Led, Connecticut",
   description:
     "Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Ten years in the trade. Sol Cohen and Yonatan Kadosh bring Sapphire to Connecticut.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    type: "profile",
+    url: "/about",
+    title: "About: Akuvox Certified, Partner-Led, Connecticut",
+    description:
+      "Akuvox Certified Installer (Cert # AKV-SC-98765, October 2024). Sol Cohen and Yonatan Kadosh, partners, bringing Sapphire to Connecticut.",
+    images: ["/og-default.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Sapphire Security | Partner-led, Akuvox certified",
+    description:
+      "Cert # AKV-SC-98765, Akuvox October 2024. Ten years in the trade. Sol Cohen and Yonatan Kadosh bringing Sapphire to Connecticut.",
+    images: ["/og-default.png"],
+  },
 };
 
 /**

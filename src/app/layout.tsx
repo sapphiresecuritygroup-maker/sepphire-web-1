@@ -21,6 +21,19 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
+/**
+ * Site-wide default Open Graph image. 1200x630 PNG saved at /public/og-default.png.
+ * Each page may override `openGraph.images` to ship a page-specific share card,
+ * but in the absence of an override this default carries the brand on every
+ * link preview (iMessage, Slack, WhatsApp, X, LinkedIn).
+ */
+const DEFAULT_OG_IMAGE = {
+  url: "/og-default.png",
+  width: 1200,
+  height: 630,
+  alt: "Sapphire Security — Akuvox certified installer serving all of Connecticut",
+} as const;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://sapphiresecurity.com"),
   title: {
@@ -35,6 +48,16 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Sapphire Security",
     locale: "en_US",
+    url: "/",
+    images: [DEFAULT_OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Sapphire Security: Cameras, Intercoms & Low Voltage in Connecticut",
+    description:
+      "Akuvox certified installer of security cameras, smart intercoms, and structured cabling. Serving all of Connecticut, 24/7.",
+    images: [DEFAULT_OG_IMAGE.url],
   },
   robots: { index: true, follow: true },
   // Favicon is supplied by the src/app/icon.png file convention (the

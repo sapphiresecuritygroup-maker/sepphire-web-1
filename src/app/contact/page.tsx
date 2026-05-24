@@ -16,6 +16,20 @@ export const metadata: Metadata = {
   description:
     "Free site assessment. Honest quote. A real person on the phone. Call (203) 667-1564, text the same number, or email sapphiresecuritygroup@gmail.com. 24/7 emergency response statewide.",
   alternates: { canonical: "/contact" },
+  openGraph: {
+    url: "/contact",
+    title: "Contact: Free Site Assessment & Honest Quote",
+    description:
+      "Free site assessment. Honest quote. A real person on the phone. Call or text (203) 667-1564. 24/7 emergency response statewide.",
+    images: ["/og-default.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Sapphire Security | (203) 667-1564",
+    description:
+      "Free site assessment. Honest quote. Call or text (203) 667-1564. 24/7 emergency response across Connecticut.",
+    images: ["/og-default.png"],
+  },
 };
 
 /**

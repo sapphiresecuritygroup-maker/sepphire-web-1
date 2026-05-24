@@ -193,7 +193,6 @@ export function AboutHero({
                 href={telHref}
                 variant="gold"
                 className="tabular-nums"
-                aria-label={`Call Sapphire Security at ${site.phone.display}`}
                 icon={<Phone className="h-[15px] w-[15px]" strokeWidth={2.4} />}
               >
                 {primaryCtaLabel}

@@ -18,6 +18,20 @@ export const metadata: Metadata = {
   description:
     "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
   alternates: { canonical: "/low-voltage" },
+  openGraph: {
+    url: "/low-voltage",
+    title: "Low Voltage & Structured Cabling, Connecticut",
+    description:
+      "Structured cabling, network infrastructure, and AV integration for Connecticut builds. EIA/TIA-568 compliant, plenum-rated, inspection-ready pre-wire.",
+    images: ["/og-default.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Low Voltage & Structured Cabling, Connecticut | Sapphire Security",
+    description:
+      "Structured cabling, network, and AV integration for Connecticut builds. EIA/TIA-568 compliant, inspection-ready.",
+    images: ["/og-default.png"],
+  },
 };
 
 /**

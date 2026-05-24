@@ -23,6 +23,20 @@ export const metadata: Metadata = {
   description:
     "Akuvox certified installer of 4K surveillance, smart intercoms, intrusion detection, and access control across Connecticut. Cert #AKV-SC-98765, October 2024.",
   alternates: { canonical: "/security" },
+  openGraph: {
+    url: "/security",
+    title: "Security Cameras, Intercoms & Access Control",
+    description:
+      "Akuvox certified installer of 4K surveillance, smart intercoms, intrusion detection, and access control across Connecticut.",
+    images: ["/og-default.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Security Cameras, Intercoms & Access Control | Sapphire Security",
+    description:
+      "Akuvox certified installer of 4K surveillance, smart intercoms, intrusion detection, and access control across Connecticut.",
+    images: ["/og-default.png"],
+  },
 };
 
 /**
