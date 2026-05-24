@@ -4,6 +4,7 @@ import "./globals.css";
 import { GlassNav } from "@/components/layout/glass-nav";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Grain } from "@/components/primitives";
+import { Analytics } from "@/components/shared/analytics";
 import { JsonLd } from "@/components/shared/json-ld";
 import { organizationGraph } from "@/lib/schema";
 
@@ -74,6 +75,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-ink text-white antialiased flex flex-col">
         <JsonLd data={organizationGraph()} />
+        <Analytics />
         <Grain />
         <GlassNav />
         <main className="flex-1">{children}</main>
