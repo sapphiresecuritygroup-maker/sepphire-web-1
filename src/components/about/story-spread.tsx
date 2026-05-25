@@ -77,7 +77,7 @@ function PrincipalCard({
               alt={portrait.alt}
               fill
               sizes="(max-width: 768px) 100vw, 40vw"
-              className="object-cover"
+              className="object-cover object-[center_25%]"
               priority
             />
           </div>

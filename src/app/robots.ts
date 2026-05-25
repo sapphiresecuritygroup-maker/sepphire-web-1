@@ -12,7 +12,7 @@ import type { MetadataRoute } from "next";
  * affect this file. The middleware matcher excludes `.txt`/`.xml` paths, and
  * the gate is removed entirely at launch.
  */
-const BASE_URL = "https://sapphiresecurity.com";
+const BASE_URL = "https://sapphire-security.com";
 
 export default function robots(): MetadataRoute.Robots {
   return {

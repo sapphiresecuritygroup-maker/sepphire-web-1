@@ -36,7 +36,7 @@ const DEFAULT_OG_IMAGE = {
 } as const;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sapphiresecurity.com"),
+  metadataBase: new URL("https://sapphire-security.com"),
   title: {
     default:
       "Sapphire Security: Cameras, Intercoms & Low Voltage in Connecticut",

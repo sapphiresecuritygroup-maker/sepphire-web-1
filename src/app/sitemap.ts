@@ -6,7 +6,7 @@ import type { MetadataRoute } from "next";
  * Six public pages. The /gate route is intentionally excluded: it is the
  * temporary preview login and is removed at launch.
  */
-const BASE_URL = "https://sapphiresecurity.com";
+const BASE_URL = "https://sapphire-security.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

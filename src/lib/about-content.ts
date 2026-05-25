@@ -58,7 +58,10 @@ export const story = {
         "Akuvox Certified Installer · CT",
         "Cert # AKV-SC-98765 · October 2024",
       ],
-      portrait: undefined,
+      portrait: {
+        src: "/sol-cohen.jpg",
+        alt: "Sol Cohen, Co-Founder of Sapphire Security, photographed on a New York street.",
+      },
     },
     {
       name: "Yonatan Kadosh",
@@ -68,7 +71,10 @@ export const story = {
         "Akuvox Certified Installer · CT",
         "Connecticut partner · Co-founder, CT operation",
       ],
-      portrait: undefined,
+      portrait: {
+        src: "/yonatan-kadosh.jpg",
+        alt: "Yonatan Kadosh, Co-Founder and Connecticut partner of Sapphire Security.",
+      },
     },
   ] as Principal[],
   // Editorial intro — 3 paragraphs, body-lg, sits above the principal cards.

@@ -21,9 +21,9 @@ Sapphire Security designs, installs, and services video surveillance, intercom, 
 
 ## Pages
 
-- [Home](https://sapphiresecurity.com/): Overview of Sapphire Security's three services and service area.
-- [Security and Surveillance](https://sapphiresecurity.com/security): 4K camera systems, smart intercoms, intrusion detection, and access control.
-- [Low Voltage and Cabling](https://sapphiresecurity.com/low-voltage): Structured cabling, network infrastructure, and AV integration for residential and commercial builds.
-- [Maintenance and Support](https://sapphiresecurity.com/maintenance): Repair, analog-to-digital retrofits, and preventative maintenance plans, including systems installed by other companies.
-- [About](https://sapphiresecurity.com/about): The partnership (Sol Cohen and Yonatan Kadosh), the Akuvox certification, and the company's commitments.
-- [Contact](https://sapphiresecurity.com/contact): Phone, text, email, office hours, and service-area coverage.
+- [Home](https://sapphire-security.com/): Overview of Sapphire Security's three services and service area.
+- [Security and Surveillance](https://sapphire-security.com/security): 4K camera systems, smart intercoms, intrusion detection, and access control.
+- [Low Voltage and Cabling](https://sapphire-security.com/low-voltage): Structured cabling, network infrastructure, and AV integration for residential and commercial builds.
+- [Maintenance and Support](https://sapphire-security.com/maintenance): Repair, analog-to-digital retrofits, and preventative maintenance plans, including systems installed by other companies.
+- [About](https://sapphire-security.com/about): The partnership (Sol Cohen and Yonatan Kadosh), the Akuvox certification, and the company's commitments.
+- [Contact](https://sapphire-security.com/contact): Phone, text, email, office hours, and service-area coverage.

@@ -16,7 +16,7 @@
 import { site } from "@/lib/site";
 
 /** Canonical production base, matches metadataBase in layout.tsx. */
-export const BASE_URL = "https://sapphiresecurity.com";
+export const BASE_URL = "https://sapphire-security.com";
 
 /** Stable @id anchors for the sitewide entity graph. */
 export const ORG_ID = `${BASE_URL}/#organization`;
